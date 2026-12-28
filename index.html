@@ -1,0 +1,1170 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#151626">
+<title>Vodafone Quest — Sales & Rewards</title>
+<style>
+:root{
+  --bg:#f6f7fa;
+  --panel:#fff;
+  --panel2:#f1f3f7;
+  --text:#212335;
+  --muted:#74798c;
+  --border:#e5e7ee;
+  --red:#ed2537;
+  --red2:#b71331;
+  --gold:#e5a11c;
+  --green:#159d75;
+  --blue:#5278e7;
+  --shadow:0 7px 25px #19243c0b;
+  --sidebar:#171928;
+  --sideText:#bfc1ce}
+
+*{
+  box-sizing:border-box}
+html{
+  scroll-behavior:smooth}
+body{
+  margin:0;
+  font:14px/1.5 "Segoe UI",system-ui,-apple-system,sans-serif;
+  background:var(--bg);
+  color:var(--text)}
+body.dark{
+  --bg:#11131f;
+  --panel:#1c1e2f;
+  --panel2:#25283c;
+  --text:#f6f6fa;
+  --muted:#a4a8bd;
+  --border:#34374a;
+  --shadow:0 8px 25px #0003}
+button,input,select,textarea{
+  font:inherit}
+button{
+  cursor:pointer;
+  border:0}
+button:disabled{
+  opacity:.45;
+  cursor:not-allowed}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{
+  outline:3px solid #ed253750;
+  outline-offset:2px}
+button{
+  transition:transform .16s,background .16s,box-shadow .16s}
+button:hover:not(:disabled){
+  transform:translateY(-1px)}
+a{
+  color:var(--red)}
+h1,h2,h3,p{
+  margin:0}
+h1{
+  font-size:clamp(25px,4vw,36px);
+  letter-spacing:-1.2px;
+  line-height:1.15}
+h2{
+  font-size:20px;
+  letter-spacing:-.45px}
+h3{
+  font-size:15px}
+small,.muted{
+  color:var(--muted)}
+.eyebrow{
+  font-weight:800;
+  font-size:11px;
+  text-transform:uppercase;
+  letter-spacing:1.5px;
+  color:var(--red)}
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+  padding:10px 15px;
+  border-radius:10px;
+  font-weight:700;
+  background:var(--panel2);
+  color:var(--text);
+  white-space:nowrap}
+.btn.primary{
+  background:var(--red);
+  color:white;
+  box-shadow:0 4px 10px #ed25372b}
+.btn.primary:hover{
+  background:#d71e30}
+.btn.outline{
+  border:1px solid var(--border);
+  background:var(--panel)}
+.btn.danger{
+  background:#ed253715;
+  color:var(--red)}
+.btn.success{
+  background:#159d751c;
+  color:var(--green)}
+.btn.small{
+  padding:6px 10px;
+  font-size:12px}
+.btn.icon{
+  width:39px;
+  height:39px;
+  padding:0}
+.row{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  flex-wrap:wrap}
+.between{
+  justify-content:space-between}
+.grow{
+  flex:1;
+  min-width:0}
+.stack{
+  display:grid;
+  gap:14px}
+.right{
+  text-align:right}
+.page{
+  max-width:1500px;
+  margin:auto;
+  display:grid;
+  gap:20px}
+.section-title{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px;
+  flex-wrap:wrap;
+  margin-bottom:14px}
+.box{
+  border:1px solid var(--border);
+  border-radius:16px;
+  background:var(--panel);
+  padding:20px;
+  box-shadow:var(--shadow);
+  min-width:0}
+.grid{
+  display:grid;
+  gap:14px}
+.grid.two{
+  grid-template-columns:repeat(2,minmax(0,1fr))}
+.grid.three{
+  grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid.four{
+  grid-template-columns:repeat(4,minmax(0,1fr))}
+.grid.auto{
+  grid-template-columns:repeat(auto-fit,minmax(175px,1fr))}
+.app-layout{
+  display:grid;
+  grid-template-columns:244px minmax(0,1fr);
+  min-height:100vh}
+.sidebar{
+  position:sticky;
+  height:100vh;
+  top:0;
+  background:var(--sidebar);
+  color:#fff;
+  display:flex;
+  flex-direction:column;
+  padding:23px 15px;
+  overflow:auto}
+.brand{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  color:inherit;
+  font-weight:900;
+  font-size:21px;
+  letter-spacing:-.8px}
+.brand-mark{
+  width:40px;
+  height:40px;
+  display:grid;
+  place-items:center;
+  background:var(--red);
+  color:white;
+  border-radius:13px;
+  font-size:25px;
+  box-shadow:0 4px 18px #ed25374a}
+.brand small{
+  display:block;
+  font-size:10px;
+  letter-spacing:1.8px;
+  color:#a8acbe;
+  font-weight:700}
+.nav{
+  display:grid;
+  gap:4px;
+  margin-top:25px}
+.nav button{
+  color:var(--sideText);
+  background:transparent;
+  border-radius:10px;
+  text-align:left;
+  padding:11px 13px;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  font-weight:650}
+.nav button:hover{
+  background:#ffffff0a;
+  color:white}
+.nav button.active{
+  background:#e92b3d;
+  color:white;
+  box-shadow:0 5px 20px #ed25372a}
+.nav-icon{
+  font-size:17px;
+  display:inline-block;
+  width:22px;
+  text-align:center}
+.nav-label{
+  color:#777d92;
+  font-size:10px;
+  letter-spacing:1.3px;
+  font-weight:800;
+  margin:17px 12px 7px}
+.sidebar-bottom{
+  margin-top:auto;
+  padding-top:18px}
+.side-profile{
+  padding:12px 9px;
+  border-top:1px solid #ffffff13}
+.avatar{
+  display:grid;
+  place-items:center;
+  height:43px;
+  width:43px;
+  flex:none;
+  border-radius:14px;
+  background:#ed25371b;
+  font-size:25px}
+.sidebar .avatar{
+  background:#ffffff12}
+.content{
+  min-width:0;
+  padding:26px 32px 40px}
+.topbar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-bottom:22px}
+.breadcrumb{
+  font-weight:700;
+  color:var(--muted)}
+.periodbar{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  flex-wrap:wrap}
+.periodbar input,.periodbar select{
+  width:auto}
+.hero{
+  position:relative;
+  overflow:hidden;
+  background:linear-gradient(128deg,#ba1534,#e92742 60%,#f36b45);
+  color:#fff;
+  border:0;
+  min-height:220px;
+  padding:25px 28px;
+  border-radius:20px;
+  box-shadow:0 14px 28px #bd153324}
+.hero:before,.hero:after{
+  content:"";
+  position:absolute;
+  border:1px solid #ffffff25;
+  width:370px;
+  height:370px;
+  right:-110px;
+  top:-170px;
+  border-radius:50%;
+  pointer-events:none}
+.hero:after{
+  width:480px;
+  height:480px;
+  right:-180px;
+  top:-210px}
+.hero-content{
+  position:relative;
+  z-index:1}
+.hero .muted,.hero small{
+  color:#ffd7d7}
+.hero-value{
+  font-size:clamp(32px,5vw,46px);
+  font-weight:850;
+  line-height:1.2;
+  letter-spacing:-1.6px;
+  margin:9px 0 16px;
+  font-variant-numeric:tabular-nums}
+.hero .progress{
+  background:#ffffff42}
+.hero .progress span{
+  background:#fff}
+.hero-stat{
+  padding-right:24px}
+.hero-stat strong{
+  font-size:18px;
+  display:block}
+.progress{
+  height:8px;
+  border-radius:99px;
+  background:var(--panel2);
+  overflow:hidden}
+.progress span{
+  height:100%;
+  display:block;
+  background:var(--red);
+  border-radius:99px;
+  transition:width .35s}
+.metric{
+  padding:16px;
+  display:grid;
+  gap:8px}
+.metric-icon{
+  width:38px;
+  height:38px;
+  border-radius:11px;
+  background:#ed253712;
+  color:var(--red);
+  display:grid;
+  place-items:center;
+  font-size:21px}
+.metric-name{
+  font-size:12px;
+  color:var(--muted);
+  font-weight:650}
+.metric strong{
+  font-size:clamp(20px,2vw,26px);
+  letter-spacing:-.8px;
+  line-height:1.2;
+  font-variant-numeric:tabular-nums;
+  overflow-wrap:anywhere}
+.quest{
+  display:grid;
+  gap:13px;
+  padding:17px}
+.quest .avatar{
+  width:39px;
+  height:39px;
+  font-size:21px}
+.quest .percent{
+  font-weight:900;
+  font-size:23px;
+  font-variant-numeric:tabular-nums}
+.quest-values{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:8px}
+.quest-values strong{
+  display:block;
+  font-size:15px;
+  overflow-wrap:anywhere}
+.quest-values small{
+  font-size:11px}
+.tag{
+  font-size:11px;
+  display:inline-flex;
+  align-items:center;
+  font-weight:700;
+  border-radius:30px;
+  padding:4px 9px;
+  background:var(--panel2);
+  color:var(--muted)}
+.tag.green{
+  color:var(--green);
+  background:#159d751c}
+.tag.red{
+  color:var(--red);
+  background:#ed253715}
+.tag.gold{
+  color:#bc8b15;
+  background:#e5a11c20}
+.tag.blue{
+  color:var(--blue);
+  background:#5278e71b}
+.empty{
+  padding:35px 16px;
+  text-align:center;
+  color:var(--muted);
+  display:grid;
+  justify-items:center;
+  gap:7px}
+.empty .empty-icon{
+  font-size:34px;
+  background:var(--panel2);
+  border-radius:20px;
+  padding:14px;
+  line-height:1}
+.empty strong{
+  color:var(--text)}
+.welcome{
+  min-height:100vh;
+  display:grid;
+  place-items:center;
+  padding:30px;
+  background:radial-gradient(ellipse at 90% 0%,#da203224,transparent 55%),var(--bg)}
+.welcome-inner{
+  width:min(100%,980px)}
+.welcome-hero{
+  border-radius:24px;
+  background:linear-gradient(115deg,#171928,#292139);
+  color:white;
+  padding:32px;
+  position:relative;
+  overflow:hidden;
+  margin:28px 0 24px;
+  box-shadow:0 20px 50px #1b183022}
+.welcome-hero:after{
+  content:"✦";
+  position:absolute;
+  right:4%;
+  top:-40%;
+  font-size:270px;
+  color:#f54b552a;
+  transform:rotate(12deg);
+  pointer-events:none}
+.welcome-hero h1{
+  margin:13px 0 8px;
+  max-width:640px}
+.welcome-hero p{
+  color:#bfc1d0;
+  max-width:600px}
+.player{
+  cursor:pointer;
+  text-align:left;
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:20px;
+  color:var(--text);
+  display:grid;
+  justify-items:start;
+  gap:8px;
+  box-shadow:var(--shadow)}
+.player:hover{
+  border-color:var(--red)}
+.player .avatar{
+  width:58px;
+  height:58px;
+  font-size:33px}
+.player.new{
+  border:2px dashed var(--border);
+  background:transparent;
+  justify-items:center;
+  align-content:center;
+  min-height:160px;
+  box-shadow:none}
+.field{
+  display:grid;
+  gap:6px;
+  min-width:0}
+.field label,.field-label{
+  font-size:12px;
+  font-weight:700;
+  color:var(--muted)}
+input,select,textarea{
+  background:var(--panel);
+  color:var(--text);
+  border:1px solid var(--border);
+  border-radius:9px;
+  padding:11px 12px;
+  width:100%;
+  min-width:0}
+input[type=checkbox]{
+  width:17px;
+  height:17px;
+  accent-color:var(--red)}
+input[type=color]{
+  min-height:42px}
+textarea{
+  resize:vertical;
+  min-height:85px}
+.checks{
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap}
+.check{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  font-weight:600;
+  background:var(--panel2);
+  padding:8px 13px;
+  border-radius:9px}
+.form-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:14px}
+.full{
+  grid-column:1/-1}
+.modal-actions{
+  display:flex;
+  justify-content:flex-end;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-top:17px}
+.table-wrap{
+  overflow:auto;
+  border:1px solid var(--border);
+  border-radius:12px}
+table{
+  width:100%;
+  border-collapse:collapse;
+  font-size:13px;
+  min-width:650px}
+th,td{
+  padding:12px 14px;
+  text-align:left;
+  vertical-align:middle;
+  border-bottom:1px solid var(--border)}
+th{
+  font-size:11px;
+  text-transform:uppercase;
+  letter-spacing:.5px;
+  color:var(--muted);
+  background:var(--panel2);
+  white-space:nowrap}
+tr:last-child td{
+  border-bottom:0}
+tbody tr:hover{
+  background:var(--panel2)}
+td.money{
+  font-weight:750;
+  white-space:nowrap;
+  font-variant-numeric:tabular-nums}
+.actions{
+  display:flex;
+  gap:5px;
+  flex-wrap:wrap}
+.tabs{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap}
+.tabs .active{
+  background:var(--red);
+  color:white}
+.notice{
+  border-radius:10px;
+  padding:11px 14px;
+  background:#e5a11c19;
+  color:var(--text);
+  border:1px solid #e5a11c30;
+  font-size:13px}
+.notice.info{
+  background:#5278e710;
+  border-color:#5278e730}
+.notice.success{
+  background:#159d7510;
+  border-color:#159d7530}
+.chart-bars{
+  display:grid;
+  gap:12px}
+.bar-row{
+  display:grid;
+  grid-template-columns:minmax(70px,145px) 1fr minmax(65px,auto);
+  align-items:center;
+  gap:10px;
+  font-size:12px}
+.bar-track{
+  height:13px;
+  border-radius:5px;
+  background:var(--panel2);
+  overflow:hidden}
+.bar-track i{
+  display:block;
+  height:100%;
+  background:linear-gradient(90deg,#ed2537,#fa8559);
+  border-radius:5px}
+.chart-canvas{
+  width:100%;
+  height:220px;
+  display:block}
+.calendar{
+  display:grid;
+  grid-template-columns:repeat(7,minmax(0,1fr));
+  gap:6px}
+.calendar>div{
+  text-align:center;
+  color:var(--muted);
+  font-size:11px}
+.day{
+  border-radius:9px;
+  min-height:55px;
+  display:grid;
+  gap:2px;
+  align-content:center;
+  justify-items:center;
+  background:var(--panel2);
+  color:var(--text);
+  border:1px solid var(--border);
+  padding:5px;
+  overflow:hidden}
+.day:hover{
+  outline:1px solid var(--red)}
+.day small{
+  font-size:9px;
+  white-space:nowrap}
+.day.off{
+  border-style:dashed;
+  opacity:.6}
+.suggestions{
+  max-height:180px;
+  overflow:auto;
+  display:grid;
+  gap:5px}
+.suggestion{
+  background:var(--panel2);
+  padding:9px 11px;
+  color:var(--text);
+  border-radius:8px;
+  text-align:left}
+.suggestion:hover{
+  outline:1px solid var(--red)}
+.suggestion small{
+  display:block}
+.stat-list{
+  display:grid;
+  gap:10px}
+.stat-line{
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  border-bottom:1px solid var(--border);
+  padding:8px 0}
+.stat-line:last-child{
+  border:0}
+.leader{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:12px 0;
+  border-bottom:1px solid var(--border)}
+.leader:last-child{
+  border:0}
+.achievement{
+  display:grid;
+  gap:7px;
+  align-content:start}
+.achievement.locked{
+  opacity:.58}
+.achievement .medal{
+  font-size:32px}
+.search{
+  max-width:340px}
+.date-row{
+  display:flex;
+  gap:7px;
+  align-items:center;
+  flex-wrap:wrap}
+.date-row>input{
+  width:auto}
+.mobile-menu{
+  display:none}
+#modal{
+  background:var(--panel);
+  color:var(--text);
+  border:1px solid var(--border);
+  border-radius:20px;
+  width:min(680px,calc(100% - 24px));
+  max-height:92vh;
+  padding:0;
+  box-shadow:0 18px 80px #0004}
+#modal::backdrop{
+  background:#111321a0;
+  backdrop-filter:blur(5px)}
+.modal-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  padding:18px 22px;
+  border-bottom:1px solid var(--border);
+  position:sticky;
+  top:0;
+  background:var(--panel);
+  z-index:2}
+.modal-body{
+  padding:22px}
+.close{
+  background:var(--panel2);
+  color:var(--text);
+  width:32px;
+  height:32px;
+  border-radius:50%;
+  font-size:21px}
+.form-error{
+  color:var(--red);
+  font-size:13px;
+  font-weight:700;
+  min-height:0}
+.toast{
+  position:fixed;
+  right:22px;
+  bottom:22px;
+  z-index:100;
+  background:#24283c;
+  color:#fff;
+  padding:13px 18px;
+  border-radius:13px;
+  box-shadow:0 10px 30px #0003;
+  max-width:calc(100% - 44px);
+  animation:slide .25s ease}
+.toast.error{
+  background:#b71331}
+@keyframes slide{
+  from{
+  opacity:0;
+  transform:translateY(12px)}
+to{
+  opacity:1;
+  transform:translateY(0)}
+}
+.confetti{
+  position:fixed;
+  width:8px;
+  height:13px;
+  background:var(--red);
+  top:-20px;
+  z-index:200;
+  pointer-events:none;
+  animation:fall 1.8s linear forwards}
+@keyframes fall{
+  to{
+  transform:translateY(110vh) rotate(720deg);
+  opacity:0}
+}
+.pagination{
+  display:flex;
+  gap:9px;
+  align-items:center;
+  justify-content:flex-end}
+.footer-note{
+  font-size:12px;
+  color:var(--muted);
+  text-align:center;
+  padding:12px}
+.print-only{
+  display:none}
+
+@media(max-width:1150px){
+  .grid.four{
+  grid-template-columns:repeat(2,minmax(0,1fr))}
+.app-layout{
+  grid-template-columns:210px minmax(0,1fr)}
+.content{
+  padding:22px}
+.grid.three{
+  grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+@media(max-width:800px){
+  .app-layout{
+  display:block}
+.sidebar{
+  height:auto;
+  position:static;
+  padding:13px 15px;
+  overflow:visible;
+  gap:9px}
+.sidebar .brand{
+  font-size:18px}
+.sidebar .brand small{
+  display:none}
+.sidebar .brand-mark{
+  width:33px;
+  height:33px;
+  font-size:20px}
+.nav{
+  display:flex;
+  overflow:auto;
+  margin:0;
+  padding:3px 0;
+  gap:4px}
+.nav button{
+  flex:none;
+  padding:8px 11px;
+  font-size:12px}
+.nav-label,.sidebar-bottom{
+  display:none}
+.content{
+  padding:18px 14px}
+.topbar{
+  margin-bottom:15px}
+.mobile-menu{
+  display:flex;
+  margin-left:auto}
+.grid.two,.grid.three{
+  grid-template-columns:1fr}
+.grid.four{
+  grid-template-columns:repeat(2,minmax(0,1fr))}
+.grid.auto{
+  grid-template-columns:repeat(2,minmax(0,1fr))}
+.box{
+  padding:16px}
+.hero{
+  padding:20px}
+.welcome{
+  padding:18px}
+.welcome-hero{
+  padding:24px}
+.form-grid{
+  grid-template-columns:1fr}
+.full{
+  grid-column:auto}
+.modal-body{
+  padding:17px}
+.quest-values{
+  grid-template-columns:repeat(2,minmax(0,1fr))}
+.periodbar{
+  width:100%}
+.periodbar input,.periodbar select{
+  flex:1;
+  min-width:100px}
+.day{
+  min-height:45px}
+.day small{
+  display:none}
+.metric strong{
+  font-size:21px}
+.bar-row{
+  grid-template-columns:minmax(70px,90px) 1fr auto}
+.search{
+  max-width:none;
+  width:100%}
+}
+
+@media(max-width:420px){
+  .grid.auto,.grid.four{
+  gap:8px}
+.box{
+  padding:13px}
+.btn{
+  font-size:12px;
+  padding:9px 11px}
+.metric strong{
+  font-size:19px}
+.hero-stat{
+  padding-right:6px}
+.hero-stat strong{
+  font-size:15px}
+.welcome-hero h1{
+  font-size:26px}
+}
+
+@media print{
+  .sidebar,.topbar,button,.periodbar,#toast,.no-print{
+  display:none!important}
+.app-layout{
+  display:block}
+.content{
+  padding:0}
+.box{
+  break-inside:avoid;
+  box-shadow:none}
+.hero{
+  print-color-adjust:exact}
+.print-only{
+  display:block}
+body{
+  background:white;
+  color:black}
+}
+
+
+</style>
+
+</head>
+<body>
+<div id="app"></div>
+<dialog id="modal" aria-labelledby="modalTitle"></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<input type="file" id="importFile" accept=".json,application/json" hidden>
+<noscript>Для роботи Vodafone Quest увімкніть JavaScript.</noscript>
+<script>
+'use strict';
+/* Vodafone Quest — локальний застосунок без сервера або зовнішніх бібліотек.
+   Дані продажів є історичними знімками; статистика завжди обчислюється з них. */
+const KEY='vodafoneQuest.v1';
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+Math.random().toString(36).slice(2);
+const num=v=>Number(String(v??'').trim().replace(',','.'));
+const money=v=>new Intl.NumberFormat('uk-UA',{minimumFractionDigits:2,maximumFractionDigits:2}).format(v||0)+' ₴';
+const fmt=v=>new Intl.NumberFormat('uk-UA',{maximumFractionDigits:2}).format(v||0);
+const round=v=>Math.round((v+Number.EPSILON)*100)/100;
+const add=(a,b)=>round(a+b);
+const sum=(a,f)=>a.reduce((s,x)=>add(s,f(x)||0),0);
+const pct=(a,b)=>b>0?a/b*100:null;
+const pctText=(a,b)=>b>0?fmt(pct(a,b))+'%':'—';
+const localDate=(d=new Date())=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
+const today=()=>localDate();
+const parseDate=s=>new Date(s+'T12:00:00');
+const shift=(s,days)=>{let d=parseDate(s);d.setDate(d.getDate()+days);return localDate(d)};
+const monthOf=d=>d.slice(0,7), monthStart=m=>m+'-01';
+const monthEnd=m=>{let [y,n]=m.split('-').map(Number);return localDate(new Date(y,n,0))};
+const dateLabel=d=>d?d.split('-').reverse().join('.'):'—';
+const monthLabel=m=>parseDate(m+'-01').toLocaleDateString('uk-UA',{month:'long',year:'numeric'});
+const daysBetween=(a,b)=>Math.round((parseDate(b)-parseDate(a))/86400000)+1;
+const dateList=(a,b)=>{const n=Math.min(370,Math.max(0,daysBetween(a,b)));return Array.from({length:n},(_,i)=>shift(a,i))};
+const initialServices=()=>[
+{id:'myvodafone',name:'Підключення My Vodafone',kind:'Інше',tariff:'',base:21,option:'none',alt:null},
+{id:'prba',name:'ПРБА без НБО',kind:'Інше',tariff:'',base:70,option:'none',alt:null},
+{id:'year',name:'Рік без АП',kind:'Інше',tariff:'',base:null,option:'double',alt:null},
+{id:'topup',name:'Поповнення',kind:'Інше',tariff:'',base:14,option:'double',alt:null},
+{id:'spgo',name:'СП',kind:'СП',tariff:'Flexx Go',base:65,option:'tk',alt:140.8},
+{id:'sptop',name:'СП',kind:'СП',tariff:'Flexx Top',base:null,option:'tk',alt:null},
+{id:'popgo',name:'PoP',kind:'PoP',tariff:'Flexx Go',base:40,option:'tk',alt:140},
+{id:'poptop',name:'PoP',kind:'PoP',tariff:'Flexx Top',base:68,option:'tk',alt:180},
+{id:'mnpgo',name:'MNP',kind:'MNP',tariff:'Flexx Go',base:122.4,option:'none',alt:null},
+{id:'mnptop',name:'MNP',kind:'MNP',tariff:'Flexx Top',base:152.8,option:'none',alt:null}];
+const categories0=[
+{name:'Смартфони',kind:'smartphone'}, {name:'Кнопкові телефони',kind:'phone'}, {name:'Аксесуари',kind:'accessory'}, {name:'Додаткові послуги',kind:'extra'}, {name:'Планшети',kind:'other'}, {name:'Смартгодинники',kind:'other'}, {name:'Гаджети',kind:'other'}, {name:'Стартові пакети',kind:'sp'}, {name:'Інші товари',kind:'other'}];
+const xpDefaults={smartphone:50,phone:25,accessory:10,focus:20,extra:15,sp:20,PoP:30,MNP:40,other:10,quest:200,focusQuest:250};
+const defaults=()=>({version:1,users:[],products:[],sales:[],services:initialServices(),serviceRecords:[],plans:{},focusQuests:{},requests:[],categories:categories0.map(x=>({...x})),brands:['Apple','Samsung','Xiaomi','Redmi','Motorola','OPPO','Realme','Honor'],rules:[],schedule:{},goals:{},audit:[],settings:{tax:23,theme:'light',password:null,xp:{...xpDefaults},allowCommissionRanking:false,backup:null}});
+let storageError=false;
+function load(){try{let raw=localStorage.getItem(KEY);if(!raw)return defaults();const o=JSON.parse(raw);if(!validBackup(o))throw Error('Невідома структура даних');return o}catch(e){storageError=true;console.error(e);return defaults()}}
+function validBackup(o){
+ if(!o||o.version!==1||!['users','products','sales','services','serviceRecords','requests','categories','brands','rules','audit'].every(k=>Array.isArray(o[k]))||!['plans','focusQuests','schedule','goals','settings'].every(k=>o[k]&&typeof o[k]==='object'&&!Array.isArray(o[k]))||!o.settings.xp||!Number.isFinite(o.settings.tax)||o.settings.tax<0||o.settings.tax>100)return false;
+ const unique=a=>a.every(x=>x&&typeof x.id==='string')&&new Set(a.map(x=>x.id)).size===a.length;
+ if(!['users','products','sales','services','serviceRecords','requests','rules','audit'].every(k=>unique(o[k])))return false;
+ const userIds=new Set(o.users.map(u=>u.id));const record=x=>userIds.has(x.userId)&&typeof x.date==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(x.date)&&typeof x.name==='string'&&Number.isInteger(x.qty)&&x.qty!==0&&Number.isFinite(x.total)&&Number.isFinite(x.net)&&(x.commission===null||Number.isFinite(x.commission));
+ return o.users.every(x=>typeof x.name==='string')&&o.products.every(x=>typeof x.name==='string'&&typeof x.category==='string')&&o.services.every(x=>typeof x.name==='string'&&typeof x.tariff==='string')&&o.sales.every(record)&&o.serviceRecords.every(record)&&o.categories.every(x=>typeof x.name==='string'&&typeof x.kind==='string')&&o.brands.every(x=>typeof x==='string')&&o.requests.every(x=>x.item&&typeof x.item.name==='string'&&['pending','approved','rejected'].includes(x.status))&&Object.values(o.focusQuests).every(a=>Array.isArray(a)&&a.length===4&&a.every(q=>q&&typeof q.id==='string'&&typeof q.name==='string'))&&Object.values(o.settings.xp).every(x=>Number.isFinite(x)&&x>=0)&&(o.settings.password===null||typeof o.settings.password==='string');
+}
+let db=load();
+const ui={user:null,admin:false,page:'dashboard',period:'month',anchor:today(),customStart:monthStart(monthOf(today())),customEnd:today(),questMonth:monthOf(today()),search:'',category:'',saleTag:'',sort:'date',adminMonth:monthOf(today()),rankBy:'xp',calendarMonth:monthOf(today()),calMetric:'gross',trendMode:'calendar'};
+const levels=[[0,'Новачок'],[500,'Мисливець за продажами'],[1200,'Майстер аксесуарів'],[2500,'Експерт Vodafone'],[5000,'Герой продажів'],[10000,'Легенда магазину'],[20000,'Vodafone Champion'],[50000,'Абсолютний лідер']];
+const mainQuests=[{id:'smartphone',name:'Смартфони',icon:'📱',metric:'qty',field:'kind',value:'smartphone'},{id:'PoP',name:'PoP',icon:'🔁',metric:'qty',field:'kind',value:'PoP'},{id:'MNP',name:'MNP',icon:'⇄',metric:'qty',field:'kind',value:'MNP'},{id:'focus',name:'Фокус',icon:'🎯',metric:'sum',field:'focus',value:'true'}];
+let toastTimer;
+function say(message,error=false){const t=$('#toast');t.className='toast'+(error?' error':'');t.textContent=message;clearTimeout(toastTimer);toastTimer=setTimeout(()=>{t.className='';t.textContent=''},3500)}
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(db));return true}catch(e){say('Не вдалося зберегти дані. Експортуйте резервну копію.',true);return false}}
+function audit(action,object,oldVal=null,newVal=null){db.audit.unshift({id:uid(),time:new Date().toISOString(),user:ui.admin?'Адміністратор':currentUser()?.name||'Система',action,object,old:oldVal,new:newVal});if(db.audit.length>1500)db.audit.length=1500}
+function commit(message){let ok=persist();render();if(ok&&message)say(message)}
+function currentUser(){return db.users.find(x=>x.id===ui.user)}
+function kindOf(category){return db.categories.find(c=>c.name===category)?.kind||'other'}
+function userKey(id,m){return id+'|'+m}
+
+/* ─── Періоди та похідна статистика ─── */
+function range(){const a=ui.anchor||today(),m=monthOf(a),y=a.slice(0,4);switch(ui.period){
+case'day':return [a,a];case'week':{let d=parseDate(a).getDay(),s=shift(a,-((d+6)%7));return[s,shift(s,6)]}
+case'year':return[y+'-01-01',y+'-12-31'];case'all':return['1900-01-01','9999-12-31'];case'custom':return[ui.customStart,ui.customEnd];default:return[monthStart(m),monthEnd(m)]}}
+function rows(id=ui.user,r=range()){const [a,b]=r;const f=x=>(!id||x.userId===id)&&x.date>=a&&x.date<=b;return {sales:db.sales.filter(f),services:db.serviceRecords.filter(f)}}
+function records(id,r){const x=rows(id,r);return [...x.sales.map(s=>({...s,source:'sale'})),...x.services.map(s=>({...s,source:'service'}))]}
+function stat(id=ui.user,r=range()){const {sales,services}=rows(id,r),s=k=>sales.filter(x=>x.kind===k),g=k=>services.filter(x=>x.kind===k);
+const phone=sales.filter(x=>['smartphone','phone'].includes(x.kind)),accessory=s('accessory'),focus=accessory.filter(x=>x.focus),all=[...sales,...services],gross=sum(all,x=>x.commission),net=sum(all,x=>x.net);
+return {to:sum(sales,x=>x.total),aks:sum(accessory,x=>x.total),focus:sum(focus,x=>x.total),dop:add(sum(s('extra'),x=>x.total),sum(services.filter(x=>x.kind==='extra'),x=>x.total)),sp:sum(s('sp'),x=>x.qty)+sum(g('СП'),x=>x.qty),pop:sum(g('PoP'),x=>x.qty),mnp:sum(g('MNP'),x=>x.qty),smartphone:sum(s('smartphone'),x=>x.qty),phones:sum(phone,x=>x.qty),promo:sum(phone.filter(x=>x.promo),x=>x.qty),accessoryQty:sum(accessory,x=>x.qty),gross,net,tax:round(gross-net),salesGross:sum(sales,x=>x.commission),serviceGross:sum(services,x=>x.commission),units:sum(sales,x=>x.qty),serviceQty:sum(services,x=>x.qty),missing:all.filter(x=>x.commission===null).length,sales,services}}
+function timeProgress(id,m){const start=monthStart(m),end=monthEnd(m),dates=dateList(start,end),isPast=end<today(),isFuture=start>today(),schedule=db.schedule[userKey(id,m)]||{},working=ui.trendMode==='work'&&Object.keys(schedule).length>0;const active=working?dates.filter(d=>schedule[d]!==false):dates;return{total:active.length,elapsed:active.filter(d=>d<=today()).length,left:active.filter(d=>d>today()).length,isPast,isFuture,working}}
+function questList(m){return [...mainQuests,...(db.focusQuests[m]||[])]}
+function matchesCriterion(x,field,value){if(field==='focus'||field==='promo')return String(!!x[field])===value;if(field==='product')return x.productId===value;if(field==='service')return x.serviceId===value;if(field==='source')return x.source===value;return String(x[field]||'').toLowerCase()===String(value).toLowerCase()}
+
+/* ─── Фокусні квести, тренди та XP ─── */
+function questFact(id,m,q){let rec=records(id,[monthStart(m),monthEnd(m)]);let filtered=rec.filter(x=>{if(q.id==='focus')return x.source==='sale'&&x.kind==='accessory'&&x.focus;return matchesCriterion(x,q.field,q.value)&&(!q.field2||matchesCriterion(x,q.field2,q.value2))});return sum(filtered,x=>q.metric==='sum'?x.total:x.qty)}
+function questResult(id,m,q){const plan=db.plans[userKey(id,m)]?.[q.id]||0,fact=questFact(id,m,q),time=timeProgress(id,m);return{...q,plan,fact,time,trend:time.isPast?fact:time.elapsed>0?fact/time.elapsed*time.total:null,percent:pct(fact,plan),left:Math.max(0,plan-fact),needed:time.left>0?Math.max(0,plan-fact)/time.left:null,expected:time.total?plan*time.elapsed/time.total:0}}
+function xpForRecord(x){let k=x.source==='sale'?(x.kind==='accessory'&&x.focus?'focus':x.kind):x.kind;return (x.qty||0)*(db.settings.xp[k]??db.settings.xp.other??0)}
+function xp(id,r=['1900-01-01','9999-12-31']){let result=sum(records(id,r),xpForRecord);let months=new Set(records(id,r).map(x=>monthOf(x.date)));for(const m of months)for(const q of questList(m)){let z=questResult(id,m,q);if(z.plan>0&&z.fact>=z.plan)result+=mainQuests.some(x=>x.id===q.id)?db.settings.xp.quest:db.settings.xp.focusQuest}return Math.max(0,result)}
+function level(x){let i=0;levels.forEach((l,j)=>{if(x>=l[0])i=j});return {n:i+1,name:levels[i][1],current:levels[i][0],next:levels[i+1]?.[0]||null}}
+function questColor(z){return z.percent===null?'var(--muted)':z.percent>=120?'#e5a11c':z.percent>=100?'#159d75':z.percent>=80?'#e5a11c':z.percent>=50?'#e97925':'#ed2537'}
+function progress(p,c='var(--red)'){return '<div class="progress"><span style="width:'+Math.max(0,Math.min(100,p||0))+'%;background:'+c+'"></span></div>'}
+function brand(){return '<div class="brand"><span class="brand-mark">✦</span><div>Vodafone Quest<small>SALES & REWARDS</small></div></div>'}
+function btn(label,action,cls='',data=''){return '<button type="button" class="btn '+cls+'" data-action="'+action+'" '+data+'>'+label+'</button>'}
+function dataId(id){return 'data-id="'+esc(id)+'"'}
+function empty(icon,title,desc,button=''){return '<div class="empty"><span class="empty-icon">'+icon+'</span><strong>'+title+'</strong><small>'+desc+'</small>'+button+'</div>'}
+function field(label,name,value='',type='text',extra=''){return '<div class="field"><label for="f-'+name+'">'+label+'</label><input id="f-'+name+'" name="'+name+'" type="'+type+'" value="'+esc(value??'')+'" '+extra+'></div>'}
+function select(label,name,opts,selected='',extra=''){return '<div class="field"><label for="f-'+name+'">'+label+'</label><select id="f-'+name+'" name="'+name+'" '+extra+'>'+opts.map(o=>{let v=Array.isArray(o)?o[0]:o,l=Array.isArray(o)?o[1]:o;return '<option value="'+esc(v)+'" '+(String(selected)===String(v)?'selected':'')+'>'+esc(l)+'</option>'}).join('')+'</select></div>'}
+function check(label,name,checked=false){return '<label class="check"><input type="checkbox" name="'+name+'" '+(checked?'checked':'')+'> '+label+'</label>'}
+function table(headers,body){return '<div class="table-wrap"><table><thead><tr>'+headers.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+body+'</tbody></table></div>'}
+function metric(icon,name,value,extra=''){return '<div class="box metric"><span class="metric-icon">'+icon+'</span><span class="metric-name">'+name+'</span><strong>'+value+'</strong>'+(extra?'<small>'+extra+'</small>':'')+'</div>'}
+function heading(title,desc='',actions=''){return '<div class="section-title"><div><h1>'+title+'</h1>'+(desc?'<p class="muted">'+desc+'</p>':'')+'</div><div class="row">'+actions+'</div></div>'}
+function metricGrid(s){return '<div class="grid auto">'+[metric('🛍','ТО',money(s.to)),metric('🎧','АКС',money(s.aks)),metric('🎯','Фокус',money(s.focus)),metric('🛡','Доп',money(s.dop)),metric('📱','Смартфони',fmt(s.smartphone)+' шт.'),metric('☎','Телефони',fmt(s.phones)+' шт.'),metric('🏷','Акційні телефони',fmt(s.promo)+' шт.','Частка: '+pctText(s.promo,s.phones)),metric('💳','СП',fmt(s.sp)+' шт.'),metric('🔁','PoP',fmt(s.pop)+' шт.'),metric('⇄','MNP',fmt(s.mnp)+' шт.')].join('')+'</div>'}
+function periodBar(){let [a,b]=range();return '<div class="periodbar"><select id="period" aria-label="Період">'+[['day','День'],['week','Тиждень'],['month','Місяць'],['year','Рік'],['custom','Довільний'],['all','Весь час']].map(([v,l])=>'<option value="'+v+'" '+(ui.period===v?'selected':'')+'>'+l+'</option>').join('')+'</select>'+(ui.period==='custom'?'<input aria-label="Початок" type="date" id="customStart" value="'+ui.customStart+'"><input aria-label="Кінець" type="date" id="customEnd" value="'+ui.customEnd+'">':ui.period==='all'?'':'<input aria-label="Дата періоду" type="'+(ui.period==='month'?'month':ui.period==='year'?'number':'date')+'" id="anchor" '+(ui.period==='year'?'min="1900" max="9999"':'')+' value="'+(ui.period==='month'?monthOf(ui.anchor):ui.period==='year'?ui.anchor.slice(0,4):ui.anchor)+'">')+'<small>'+((ui.period==='all')?'Всі записи':dateLabel(a)+' — '+dateLabel(b))+'</small></div>'}
+const userNav=[['dashboard','⌂','Головна'],['sales','🛒','Продажі'],['services','🎧','Обслуговування'],['quests','🎯','Квести та плани'],['commission','₴','Моя комісія'],['analytics','▥','Аналітика'],['catalog','▤','База товарів'],['achievements','🏆','Досягнення'],['ranking','♜','Рейтинг'],['settings','⚙','Налаштування']];
+const adminNav=[['adminDashboard','⌂','Статистика магазину'],['adminUsers','👥','Користувачі'],['adminProducts','▤','Товари'],['adminCategories','▦','Категорії та бренди'],['adminRules','%','Ставки комісій'],['adminServices','🎧','Довідник послуг'],['adminQuests','🎯','Фокусні квести'],['adminRequests','📥','Погодження'],['adminAudit','↻','Історія змін'],['adminSettings','⚙','Налаштування']];
+
+/* ─── Інтерфейс: вибір профілю та головне меню ─── */
+function renderWelcome(){const users=db.users.filter(u=>!u.archived);$('#app').innerHTML='<main class="welcome"><div class="welcome-inner"><div class="row between">'+brand()+'<div class="row">'+btn(db.settings.theme==='dark'?'☀':'☾','theme','outline icon')+btn('🔒 Адміністратор','adminLogin','outline')+'</div></div><div class="welcome-hero"><span class="eyebrow" style="color:#ff8090">ТВІЙ ПРОСТІР ДОСЯГНЕНЬ</span><h1>Кожен продаж — крок до перемоги.</h1><p>Контролюй продажі, виконуй квести та збільшуй свою комісію. Обери профіль, щоб розпочати.</p></div><div class="section-title"><div><h2>Обери гравця</h2><small>'+users.length+' активних профілів</small></div>'+btn('+ Додати гравця','addUser','primary')+'</div>'+(users.length?'':'<div class="box" style="margin-bottom:14px">'+empty('🎮','Твоя історія успіху починається тут!','Поки немає гравців. Створи перший профіль.')+'</div>')+'<div class="grid auto">'+users.map(u=>{const x=xp(u.id),l=level(x);return '<button class="player" data-action="pickUser" '+dataId(u.id)+'><span class="avatar" style="background:'+esc(/^#[0-9a-f]{6}$/i.test(u.color)?u.color+'22':'#ed253722')+'">'+esc(u.avatar)+'</span><h3>'+esc(u.name)+'</h3><small>Рівень '+l.n+' · '+fmt(x)+' XP</small><span class="tag">Відкрити профіль →</span></button>'}).join('')+'<button class="player new" data-action="addUser"><span class="avatar">＋</span><strong>Новий гравець</strong></button></div><p class="footer-note">Дані зберігаються локально у цьому браузері. Створюй резервні копії.</p></div></main>'}
+function render(){document.body.classList.toggle('dark',db.settings.theme==='dark');if(!ui.admin&&!currentUser())return renderWelcome();let nav=ui.admin?adminNav:userNav,u=currentUser(),x=u?xp(u.id):0,l=level(x);
+const titles=Object.fromEntries(nav.map(n=>[n[0],n[2]]));$('#app').innerHTML='<div class="app-layout"><aside class="sidebar"><div class="row between">'+brand()+'<div class="mobile-menu">'+btn('⇄','home','small')+'</div></div><nav class="nav" aria-label="Навігація">'+nav.map(([p,i,n])=>'<button data-action="nav" data-page="'+p+'" class="'+(ui.page===p?'active':'')+'"><span class="nav-icon">'+i+'</span>'+n+(p==='adminRequests'&&db.requests.some(r=>r.status==='pending')?' <span class="tag red">'+db.requests.filter(r=>r.status==='pending').length+'</span>':'')+'</button>').join('')+'</nav><div class="sidebar-bottom"><div class="row side-profile"><span class="avatar">'+(ui.admin?'🔒':esc(u.avatar))+'</span><div class="grow"><strong>'+ (ui.admin?'Адміністратор':esc(u.name))+'</strong><small style="display:block;color:#a4a8bd">'+(ui.admin?'Керування магазином':'Рівень '+l.n+' · '+fmt(x)+' XP')+'</small></div></div><button class="btn" style="width:100%;background:#ffffff12;color:#fff" data-action="home">⇄ '+(ui.admin?'Вийти':'Змінити користувача')+'</button></div></aside><main class="content"><div class="topbar"><div class="breadcrumb">'+(ui.admin?'Адміністрування':'Мій кабінет')+' / '+esc(titles[ui.page]||'')+'</div><div class="row">'+btn(db.settings.theme==='dark'?'☀':'☾','theme','outline icon')+(ui.admin?'':btn('+ Продаж','addSale','primary')+btn('+ Послуга','addService','outline'))+btn('⇄','home','outline icon')+'</div></div><div class="page" id="page"></div></main></div>';
+const renderers={dashboard:renderDashboard,sales:renderSales,services:renderServices,quests:renderQuests,commission:renderCommission,analytics:renderAnalytics,catalog:renderCatalog,achievements:renderAchievements,ranking:renderRanking,settings:renderSettings,adminDashboard:renderAdminDashboard,adminUsers:renderAdminUsers,adminProducts:renderCatalog,adminCategories:renderCategories,adminRules:renderRules,adminServices:renderServiceCatalog,adminQuests:renderAdminQuests,adminRequests:renderRequests,adminAudit:renderAudit,adminSettings:renderSettings};$('#page').innerHTML=(renderers[ui.page]||renderDashboard)();drawCharts()}
+function questCard(id,m,q){const z=questResult(id,m,q),c=questColor(z),unit=z.metric==='sum'?' ₴':' шт.',v=x=>x===null?'—':fmt(x)+unit;let status=!z.plan?'Встанови план':z.fact>=z.plan?'Квест виконано!':z.fact>=z.expected?'Випереджаєш графік':'Потрібно прискоритися';return '<div class="box quest"><div class="row"><span class="avatar">'+esc(q.icon||'🎯')+'</span><div class="grow"><h3>'+esc(q.name)+'</h3><span class="tag '+(z.plan&&z.fact>=z.plan?'green':'')+'">'+status+'</span></div><span class="percent" style="color:'+c+'">'+(z.percent===null?'—':fmt(z.percent)+'%')+'</span></div>'+progress(z.percent,c)+'<div class="quest-values"><div><small>План</small><strong>'+v(z.plan)+'</strong></div><div><small>Факт</small><strong>'+v(z.fact)+'</strong></div><div><small>Тренд</small><strong>'+v(z.trend)+'</strong></div><div><small>Залишок</small><strong>'+v(z.left)+'</strong></div></div><div class="row between"><small>'+(z.plan&&z.needed!==null?'Потрібно за день: '+v(z.needed):'Днів залишилось: '+z.time.left)+'</small>'+btn('План ✎','editPlan','small',dataId(q.id)+' data-month="'+m+'"')+'</div></div>'}
+function hero(s,m){const goal=db.goals[userKey(ui.user,m)]||0,t=timeProgress(ui.user,m),ms=stat(ui.user,[monthStart(m),monthEnd(m)]),fore=t.isPast?ms.net:t.elapsed?ms.net/t.elapsed*t.total:null;return '<div class="hero"><div class="hero-content"><div class="row between"><div><small>Чиста комісія · вибраний період</small><div class="hero-value">'+money(s.net)+'</div></div><span class="tag" style="background:#ffffff25;color:white">💰 Твій заробіток</span></div><div class="row"><div class="hero-stat"><small>Нараховано</small><strong>'+money(s.gross)+'</strong></div><div class="hero-stat"><small>Утримання</small><strong>'+money(s.tax)+'</strong></div><div class="hero-stat"><small>Прогноз за '+esc(monthLabel(m))+'</small><strong>'+(fore===null?'—':money(fore))+'</strong></div></div><div class="row between" style="margin-top:20px"><small>Місячна фінансова ціль: '+(goal?money(goal):'не встановлено')+'</small>'+btn('✎','editGoal','small','data-month="'+m+'"')+'</div>'+progress(goal?pct(ms.net,goal):0,'#fff')+'<small>'+(goal?fmt(pct(ms.net,goal))+'% виконано':'Встанови бажану чисту комісію')+'</small></div></div>'}
+function groupBy(items,getKey,getValue){const map=new Map();items.forEach(x=>{const k=getKey(x)||'Не вказано';map.set(k,add(map.get(k)||0,getValue(x)||0))});return [...map.entries()].sort((a,b)=>b[1]-a[1])}
+function bars(entries,format=money){if(!entries.length)return empty('▥','Ще немає даних','Додай продажі або обслуговування.');const max=Math.max(1,...entries.map(x=>Math.abs(x[1])));return '<div class="chart-bars">'+entries.slice(0,15).map(([k,v])=>'<div class="bar-row"><span title="'+esc(k)+'">'+esc(k)+'</span><div class="bar-track"><i style="width:'+Math.min(100,Math.abs(v)/max*100)+'%"></i></div><strong>'+format(v)+'</strong></div>').join('')+'</div>'}
+function brandRows(s){const groups=new Map();s.sales.forEach(x=>{let k=x.brand||'Не вказано';if(!groups.has(k))groups.set(k,{name:k,qty:0,smart:0,total:0,commission:0});let g=groups.get(k);g.qty+=x.qty;if(x.kind==='smartphone')g.smart+=x.qty;g.total=add(g.total,x.total);g.commission=add(g.commission,x.commission||0)});return [...groups.values()].sort((a,b)=>b.total-a.total)}
+function brandTable(s){const b=brandRows(s);return b.length?table(['Бренд','Кількість','Смартфони','Сума','Комісія','Частка'],b.map(x=>'<tr><td><strong>'+esc(x.name)+'</strong></td><td>'+fmt(x.qty)+'</td><td>'+fmt(x.smart)+'</td><td class="money">'+money(x.total)+'</td><td>'+money(x.commission)+'</td><td>'+pctText(x.total,s.to)+'</td></tr>').join('')):empty('🏷','Бренди ще не змагалися','Результати з’являться після першого продажу.')}
+function lineChart(id,r,mode='net'){return '<canvas class="chart-canvas" data-chart="'+esc(JSON.stringify({id,r,mode}))+'" aria-label="Графік динаміки"></canvas>'}
+function mentor(id,m){const suggestions=questList(m).map(q=>questResult(id,m,q)).filter(z=>z.plan>0);if(!suggestions.length)return 'Встанови місячні плани, щоб отримувати персональні рекомендації.';const z=suggestions.filter(q=>q.left>0).sort((a,b)=>a.percent-b.percent)[0];return z?'Для квесту «'+esc(z.name)+'» залишилось '+fmt(z.left)+(z.metric==='sum'?' ₴':' шт.')+'. '+(z.needed!==null?'За день потрібно в середньому '+fmt(z.needed)+'.':'Місяць завершено.'):'Усі встановлені квести виконані. Чудова робота!'}
+
+/* ─── Головна сторінка користувача ─── */
+function renderDashboard(){const u=currentUser(),s=stat(),m=monthOf(ui.anchor),x=xp(u.id),l=level(x);return heading('Привіт, '+esc(u.name)+'!','Твоя місія — кожного дня ставати кращим.',btn('🎯 Мої квести','nav','outline','data-page="quests"'))+periodBar()+'<div class="grid two">'+hero(s,m)+'<div class="box stack"><div class="row"><span class="avatar" style="width:65px;height:65px;font-size:36px">'+esc(u.avatar)+'</span><div class="grow"><span class="eyebrow">РІВЕНЬ '+l.n+'</span><h2>'+l.name+'</h2><small>'+fmt(x)+' XP накопичено</small></div>🏆</div>'+progress(l.next?(x-l.current)/(l.next-l.current)*100:100,'#e5a11c')+'<small>'+(l.next?'До наступного рівня: '+fmt(l.next-x)+' XP':'Максимальний рівень')+'</small><div class="notice info">✨ <strong>Твій наставник</strong><br>'+mentor(u.id,m)+'</div></div></div>'+(s.missing?'<div class="notice">⚠ '+s.missing+' запис(ів) без налаштованої комісії. Вони не включені до нарахувань.</div>':'')+'<div><div class="section-title"><h2>Статистика продажів</h2></div>'+metricGrid(s)+'</div><div><div class="section-title"><h2>Основні квести</h2><small>'+esc(monthLabel(m))+'</small></div><div class="grid four">'+mainQuests.map(q=>questCard(u.id,m,q)).join('')+'</div></div><div><div class="section-title"><h2>Фокусні квести місяця</h2></div>'+(db.focusQuests[m]?.length?'<div class="grid four">'+db.focusQuests[m].map(q=>questCard(u.id,m,q)).join('')+'</div>':'<div class="box">'+empty('🎯','Фокусні квести ще не призначені','Адміністратор встановить чотири квести на цей місяць.')+'</div>')+'</div><div class="box"><h2>Динаміка чистої комісії</h2>'+lineChart(u.id,range(),'net')+'</div><div class="box"><div class="section-title"><h2>Битва брендів</h2></div>'+brandTable(s)+'</div>'}
+function journalFilter(items){let list=items.filter(x=>(!ui.search||[x.name,x.category,x.subcategory,x.brand,x.tariff].join(' ').toLowerCase().includes(ui.search.toLowerCase()))&&(!ui.category||x.category===ui.category||x.kind===ui.category)&&(!ui.saleTag||x.source==='service'||!!x[ui.saleTag]));return list.sort((a,b)=>ui.sort==='total'?b.total-a.total:ui.sort==='commission'?(b.commission||0)-(a.commission||0):b.date.localeCompare(a.date))}
+function journalControls(isSale){return '<div class="row"><input class="search" id="search" placeholder="Пошук..." value="'+esc(ui.search)+'"><select id="categoryFilter" style="width:auto"><option value="">Усі '+(isSale?'категорії':'види')+'</option>'+(isSale?db.categories.map(c=>c.name):['СП','PoP','MNP','Інше']).map(x=>'<option '+(x===ui.category?'selected':'')+'>'+esc(x)+'</option>').join('')+'</select>'+(isSale?'<select id="saleTag" style="width:auto"><option value="">Усі товари</option><option value="promo" '+(ui.saleTag==='promo'?'selected':'')+'>Акційні</option><option value="focus" '+(ui.saleTag==='focus'?'selected':'')+'>Фокусні</option></select>':'')+'<select id="sort" style="width:auto"><option value="date">За датою</option><option value="total" '+(ui.sort==='total'?'selected':'')+'>За сумою</option><option value="commission" '+(ui.sort==='commission'?'selected':'')+'>За комісією</option></select></div>'}
+function journalTable(list,isSale){if(!list.length)return empty(isSale?'🛒':'🎧','Записів немає','Додай першу операцію за цей період.',btn(isSale?'+ Додати продаж':'+ Додати послугу',isSale?'addSale':'addService','primary'));let body=list.map(x=>'<tr><td>'+dateLabel(x.date)+'</td><td><strong>'+esc(x.name)+'</strong>'+(x.returnOf?' <span class="tag red">Повернення</span>':'')+(x.promo?' <span class="tag gold">Акція</span>':'')+(x.focus?' <span class="tag red">Фокус</span>':'')+'</td>'+(isSale?'<td>'+esc(x.category)+'</td><td>'+esc(x.subcategory||'—')+'</td><td>'+esc(x.brand||'—')+'</td><td>'+money(x.price)+'</td>':'<td>'+esc(x.tariff||'—')+'</td><td>'+esc(x.optionLabel||'—')+'</td><td>'+(x.unitCommission===null?'—':money(x.unitCommission))+'</td>')+'<td>'+fmt(x.qty)+'</td><td class="money">'+money(x.total)+'</td><td class="money">'+(x.commission===null?'<span class="tag gold">Не налаштовано</span>':money(x.commission))+'</td><td>'+money(x.net)+'</td><td><div class="actions">'+(!x.returnOf?btn('✎','edit'+(isSale?'Sale':'Service'),'small',dataId(x.id))+btn('⎘','copy'+(isSale?'Sale':'Service'),'small',dataId(x.id)):'')+(isSale&&!x.returnOf?btn('↩','returnSale','small',dataId(x.id)):'')+btn('×','delete'+(isSale?'Sale':'Service'),'danger small',dataId(x.id))+'</div></td></tr>').join('');
+return table(isSale?['Дата','Назва','Категорія','Підкатегорія','Бренд','Ціна','К-ть','Сума','Комісія','Після податку','Дії']:['Дата','Послуга','Тариф','Умова','Комісія/шт','К-ть','Оплата','Комісія','Після податку','Дії'],body)+'<div class="row between" style="margin-top:12px"><small>Записів: '+list.length+' · Кількість: '+fmt(sum(list,x=>x.qty))+'</small><strong>Сума: '+money(sum(list,x=>x.total))+' · Комісія: '+money(sum(list,x=>x.commission))+' · Чиста: '+money(sum(list,x=>x.net))+'</strong></div>'}
+
+/* ─── Журнали продажів та обслуговування ─── */
+function renderSales(){let list=journalFilter(rows().sales);return heading('Продажі','Журнал товарних операцій.',btn('↓ CSV','exportSales','outline')+btn('+ Додати продаж','addSale','primary'))+periodBar()+'<div class="grid three">'+metric('🛍','Товарообіг',money(sum(list,x=>x.total)))+metric('📦','Кількість',fmt(sum(list,x=>x.qty)))+metric('₴','Комісія',money(sum(list,x=>x.commission)))+'</div><div class="box stack">'+journalControls(true)+'<div id="journal">'+journalTable(list,true)+'</div></div>'}
+function renderServices(){let list=journalFilter(rows().services);return heading('Обслуговування','Фіксовані комісії за послуги та підключення.',btn('↓ CSV','exportServices','outline')+btn('Запропонувати нову','proposeService','outline')+btn('+ Додати послугу','addService','primary'))+periodBar()+'<div class="grid three">'+metric('🎧','Обслуговувань',fmt(sum(list,x=>x.qty)))+metric('₴','Нараховано',money(sum(list,x=>x.commission)))+metric('💰','Після податку',money(sum(list,x=>x.net)))+'</div><div class="box stack">'+journalControls(false)+'<div id="journal">'+journalTable(list,false)+'</div></div>'}
+function renderQuests(){const m=ui.questMonth,z=questList(m).map(q=>questResult(ui.user,m,q)),done=z.filter(x=>x.plan>0&&x.fact>=x.plan).length;return heading('Квести та плани','Щомісячні місії. Факт розраховується автоматично.')+'<div class="box row between"><div class="row"><input type="month" id="questMonth" value="'+m+'" style="width:auto"><select id="trendMode" style="width:auto"><option value="calendar">Календарні дні</option><option value="work" '+(ui.trendMode==='work'?'selected':'')+'>Робочі зміни</option></select></div><strong>Виконано '+done+' із '+z.length+' квестів</strong></div><h2>Основні квести</h2><div class="grid four">'+mainQuests.map(q=>questCard(ui.user,m,q)).join('')+'</div><h2>Фокусні квести</h2>'+(db.focusQuests[m]?.length?'<div class="grid four">'+db.focusQuests[m].map(q=>questCard(ui.user,m,q)).join('')+'</div>':'<div class="box">'+empty('🎯','Чекаємо на завдання','Адміністратор ще не встановив квести для цього місяця.')+'</div>')+'<div class="box"><div class="section-title"><h2>Графік роботи</h2><small>Натисни день, щоб позначити його вихідним</small></div>'+calendar(m,true)+'</div>'}
+function renderCommission(){let s=stat(),m=monthOf(ui.anchor),rec=records(ui.user,range()),entries=groupBy(rec,x=>x.source==='sale'?x.category:x.name,x=>x.commission);return heading('Моя комісія','Винагорода за продажі та обслуговування.',btn('Калькулятор','calculator','outline')+btn('Друк / PDF','print','outline'))+periodBar()+hero(s,m)+'<div class="grid four">'+metric('🛒','За продажі',money(s.salesGross))+metric('🎧','За послуги',money(s.serviceGross))+metric('−','Утримання',money(s.tax))+metric('⚠','Без ставки',fmt(s.missing), 'Записи без комісії')+'</div><div class="grid two"><div class="box"><h2>Джерела комісії (до податку)</h2><div style="margin-top:15px">'+bars(entries)+'</div></div><div class="box"><h2>Динаміка чистої комісії</h2>'+lineChart(ui.user,range(),'net')+'</div></div><div class="box"><h2>Фінансова ціль</h2><div style="margin-top:12px">'+goalDetails(m)+'</div></div>'}
+function goalDetails(m){let s=stat(ui.user,[monthStart(m),monthEnd(m)]),goal=db.goals[userKey(ui.user,m)]||0,t=timeProgress(ui.user,m),left=Math.max(0,goal-s.net);return '<div class="stat-list">'+[['Ціль',goal?money(goal):'Не задано'],['Факт',money(s.net)],['Залишок',goal?money(left):'—'],['Необхідно за день',goal&&t.left?money(left/t.left):'—'],['Середня комісія за день',t.elapsed?money(s.net/t.elapsed):'—']].map(([a,b])=>'<div class="stat-line"><span>'+a+'</span><strong>'+b+'</strong></div>').join('')+'</div>'+btn('Редагувати ціль','editGoal','outline','data-month="'+m+'"')}
+function previousRange(r){const [a,b]=r,n=daysBetween(a,b);if(n>3700)return null;return [shift(a,-n),shift(a,-1)]}
+function calendar(m,work=false){const a=monthStart(m),b=monthEnd(m),ds=dateList(a,b),offset=(parseDate(a).getDay()+6)%7,vals=ds.map(d=>{let s=stat(ui.user,[d,d]);return s[ui.calMetric]||0}),max=Math.max(1,...vals);let schedule=db.schedule[userKey(ui.user,m)]||{};return '<div class="calendar">'+['Пн','Вт','Ср','Чт','Пт','Сб','Нд'].map(d=>'<div>'+d+'</div>').join('')+'<div></div>'.repeat(offset)+ds.map((d,i)=>'<button class="day '+(schedule[d]===false?'off':'')+'" style="'+(!work&&vals[i]>0?'background:rgba(237,37,55,'+(.08+.62*vals[i]/max)+')':'')+'" data-action="'+(work?'toggleWork':'dayDetail')+'" data-date="'+d+'"><strong>'+Number(d.slice(-2))+'</strong><small>'+(work?(schedule[d]===false?'Вихідний':'Робочий'):(vals[i]?(ui.calMetric==='smartphone'||ui.calMetric==='serviceQty'?fmt(vals[i]):fmt(vals[i])+' ₴'):'—'))+'</small></button>').join('')+'</div>'}
+
+/* ─── Аналітика ─── */
+function renderAnalytics(){let s=stat(),r=range(),comparisonRange=r[0]<=today()&&r[1]>today()?[r[0],today()]:r,pr=previousRange(comparisonRange),p=pr?stat(ui.user,pr):null,comparable=stat(ui.user,comparisonRange),rec=records(ui.user,r),brand=brandRows(s),service=s.services,stats=[['Частка АКС у ТО',pctText(s.aks,s.to)],['Частка Фокусу в АКС',pctText(s.focus,s.aks)],['Частка акційних телефонів',pctText(s.promo,s.phones)],['Аксесуарів на смартфон',s.smartphone?fmt(s.accessoryQty/s.smartphone):'—'],['АКС на смартфон',s.smartphone?money(s.aks/s.smartphone):'—'],['Доп на смартфон',s.smartphone?money(s.dop/s.smartphone):'—'],['Ефективна ставка комісії',pctText(s.salesGross,s.to)],['Середня ціна смартфона',s.smartphone?money(sum(s.sales.filter(x=>x.kind==='smartphone'),x=>x.total)/s.smartphone):'—'],['Середня ціна аксесуара',s.accessoryQty?money(s.aks/s.accessoryQty):'—']];
+let receiptSales=s.sales.filter(x=>x.receipt&&x.qty>0),receiptMap=new Map();receiptSales.forEach(x=>{let key=x.date+'|'+x.receipt;if(!receiptMap.has(key))receiptMap.set(key,[]);receiptMap.get(key).push(x)});let receiptList=[...receiptMap.values()],phoneReceipts=receiptList.filter(a=>a.some(x=>x.kind==='smartphone'));if(receiptList.length){stats.push(['Середній чек (заповнені чеки)',money(sum(receiptSales,x=>x.total)/receiptList.length)],['Смартфон + АКС (заповнені чеки)',pctText(phoneReceipts.filter(a=>a.some(x=>x.kind==='accessory')).length,phoneReceipts.length)])}let serviceStats=[['Послуг виконано',fmt(s.serviceQty)],['Операцій з ТК',fmt(sum(service.filter(x=>x.optionType==='tk'&&x.optionActive),x=>x.qty))],['Операцій з My Vodafone',fmt(sum(service.filter(x=>x.optionType==='double'&&x.optionActive||x.serviceId==='myvodafone'),x=>x.qty))],['Додаткова комісія від умов',money(sum(service,x=>x.optionActive&&x.base!==null&&x.unitCommission!==null?Math.max(0,x.unitCommission-x.base)*x.qty:0))]];
+return heading('Аналітика','Детальні результати, тенденції та ефективність.',btn('↓ CSV','exportStats','outline'))+periodBar()+'<div class="grid two"><div class="box"><h2>Товарообіг</h2>'+lineChart(ui.user,r,'to')+'</div><div class="box"><h2>Чиста комісія</h2>'+lineChart(ui.user,r,'net')+'</div><div class="box"><h2>Продажі за категоріями</h2><div style="margin-top:15px">'+bars(groupBy(s.sales,x=>x.category,x=>x.total))+'</div></div><div class="box"><h2>Найприбутковіші товари</h2><div style="margin-top:15px">'+bars(groupBy(s.sales,x=>x.name,x=>x.commission))+'</div></div><div class="box"><h2>Показники ефективності</h2><div class="stat-list">'+stats.map(([a,b])=>'<div class="stat-line"><span>'+a+'</span><strong>'+b+'</strong></div>').join('')+'</div></div><div class="box"><h2>Обслуговування</h2><div class="stat-list">'+serviceStats.map(([a,b])=>'<div class="stat-line"><span>'+a+'</span><strong>'+b+'</strong></div>').join('')+'</div><h3 style="margin:14px 0">Комісія за видами</h3>'+bars(groupBy(service,x=>x.name,x=>x.commission))+'</div></div><div class="box"><h2>Результати за брендами</h2><div style="margin-top:12px">'+brandTable(s)+'</div></div>'+(p?'<div class="box"><h2>Порівняння з попереднім рівним періодом</h2><small>'+dateLabel(pr[0])+' — '+dateLabel(pr[1])+'</small><div style="margin-top:12px">'+table(['Показник','Поточний','Попередній','Зміна'],[['ТО','to',money],['АКС','aks',money],['Фокус','focus',money],['Смартфони','smartphone',fmt],['PoP','pop',fmt],['MNP','mnp',fmt],['Чиста комісія','net',money]].map(([l,k,f])=>'<tr><td>'+l+'</td><td>'+f(comparable[k])+'</td><td>'+f(p[k])+'</td><td>'+ (p[k]?fmt((comparable[k]-p[k])/p[k]*100)+'%':p[k]===comparable[k]?'0%':'—')+'</td></tr>').join(''))+'</div></div>':'')+'<div class="box"><div class="section-title"><h2>Календар ефективності</h2><div class="row"><input type="month" id="calendarMonth" value="'+ui.calendarMonth+'" style="width:auto"><select id="calMetric" style="width:auto">'+[['gross','Комісія'],['to','ТО'],['smartphone','Смартфони'],['serviceQty','Послуги']].map(([v,l])=>'<option value="'+v+'" '+(ui.calMetric===v?'selected':'')+'>'+l+'</option>').join('')+'</select></div></div>'+calendar(ui.calendarMonth)+'</div>'}
+function drawCharts(){for(const canvas of $$('canvas[data-chart]')){const cfg=JSON.parse(canvas.dataset.chart),ctx=canvas.getContext('2d'),w=Math.max(280,canvas.clientWidth),h=220,dpr=devicePixelRatio||1;canvas.width=w*dpr;canvas.height=h*dpr;ctx.scale(dpr,dpr);const [a,b]=cfg.r;let data=[];let n=daysBetween(a,b);if(n<=62&&n>0){for(let i=0;i<n;i++){const d=shift(a,i);data.push([d.slice(8),stat(cfg.id,[d,d])[cfg.mode]||0])}}else{let rec=records(cfg.id,cfg.r),months=[...new Set(rec.map(x=>monthOf(x.date)))].sort();if(n<=366&&n>0){months=[];let d=monthStart(monthOf(a));while(d<=b){months.push(monthOf(d));d=shift(monthEnd(monthOf(d)),1)}}data=months.slice(-24).map(m=>[m.slice(2),stat(cfg.id,[monthStart(m),monthEnd(m)])[cfg.mode]||0])}if(!data.length)data=[['—',0]];const text=getComputedStyle(document.body).getPropertyValue('--muted'),border=getComputedStyle(document.body).getPropertyValue('--border'),pad=44,bottom=h-26,top=15,right=w-15,max=Math.max(1,...data.map(x=>x[1])),min=Math.min(0,...data.map(x=>x[1])),span=max-min||1,x=i=>pad+(right-pad)*(data.length===1?.5:i/(data.length-1)),y=v=>bottom-(v-min)/span*(bottom-top);ctx.font='10px Segoe UI';ctx.fillStyle=text;ctx.strokeStyle=border;for(let i=0;i<=4;i++){let v=min+span*i/4,yy=y(v);ctx.beginPath();ctx.moveTo(pad,yy);ctx.lineTo(right,yy);ctx.stroke();ctx.fillText(fmt(v),3,yy+3)}ctx.strokeStyle='#ed2537';ctx.lineWidth=2.5;ctx.beginPath();data.forEach((d,i)=>i?ctx.lineTo(x(i),y(d[1])):ctx.moveTo(x(i),y(d[1])));ctx.stroke();ctx.fillStyle='#ed2537';data.forEach((d,i)=>{ctx.beginPath();ctx.arc(x(i),y(d[1]),3,0,Math.PI*2);ctx.fill()});ctx.fillStyle=text;let step=Math.max(1,Math.ceil(data.length/7));for(let i=0;i<data.length;i+=step)ctx.fillText(data[i][0],x(i)-8,h-8)}}
+const achievements=[
+['first','🎉','Перший крок','Зареєструвати перший продаж',s=>s.sales.length,1],
+['smart','📱','Мисливець за смартфонами','10 смартфонів за місяць',s=>s.smartphone,10],
+['accessory','🎧','Майстер аксесуарів','20 аксесуарів за місяць',s=>s.accessoryQty,20],
+['focus','🎯','Фокус-майстер','Виконати квест Фокус',(s,q)=>q.find(x=>x.id==='focus'&&x.plan&&x.fact>=x.plan)?1:0,1],
+['pop','🔁','PoP Expert','Виконати квест PoP',(s,q)=>q.find(x=>x.id==='PoP'&&x.plan&&x.fact>=x.plan)?1:0,1],
+['mnp','🏅','MNP Champion','Виконати квест MNP',(s,q)=>q.find(x=>x.id==='MNP'&&x.plan&&x.fact>=x.plan)?1:0,1],
+['all','🏆','Ідеальний місяць','Виконати 8 квестів',(s,q)=>q.filter(x=>x.plan&&x.fact>=x.plan).length,8],
+['over','⚡','Понад можливості','Перевиконати квест на 150%',(s,q)=>q.some(x=>x.percent>=150)?1:0,1],
+['goal','💎','Комісійний магнат','Досягти фінансової цілі',(s,q,g)=>g>0&&s.net>=g?1:0,1]];
+function renderAchievements(){let m=ui.questMonth,s=stat(ui.user,[monthStart(m),monthEnd(m)]),q=questList(m).map(q=>questResult(ui.user,m,q)),g=db.goals[userKey(ui.user,m)]||0;return heading('Колекція досягнень','Відкривай нові нагороди за свої результати.')+'<input type="month" id="questMonth" value="'+m+'" style="width:auto;max-width:220px"><div class="grid three">'+achievements.map(([id,icon,n,d,f,target])=>{let v=f(s,q,g);return '<div class="box achievement '+(v>=target?'':'locked')+'"><div class="row between"><span class="medal">'+icon+'</span><span class="tag '+(v>=target?'green':'')+'">'+(v>=target?'Отримано':'Заблоковано')+'</span></div><h3>'+n+'</h3><small>'+d+'</small>'+progress(v/target*100,'#e5a11c')+'<small>'+Math.min(target,v)+' / '+target+'</small></div>'}).join('')+'</div>'}
+function renderRanking(){const opts=[['xp','XP'],['to','ТО'],['smartphone','Смартфони'],['aks','АКС'],['focus','Фокус'],['pop','PoP'],['mnp','MNP'],['quests','Виконані квести'],['plan','Виконання планів, %']];if(db.settings.allowCommissionRanking)opts.push(['net','Чиста комісія']);if(!opts.some(x=>x[0]===ui.rankBy))ui.rankBy='xp';let r=range(),m=monthOf(ui.anchor),rank=db.users.filter(u=>!u.archived).map(u=>{let s=stat(u.id,r),q=questList(m).map(q=>questResult(u.id,m,q)).filter(x=>x.plan),v=ui.rankBy==='xp'?xp(u.id,r):ui.rankBy==='quests'?q.filter(x=>x.fact>=x.plan).length:ui.rankBy==='plan'?(q.length?sum(q,x=>x.percent)/q.length:0):s[ui.rankBy];return{u,v}}).sort((a,b)=>b.v-a.v);return heading('Таблиця лідерів','Змагайся за найкращий результат.')+periodBar()+'<div class="box"><div class="section-title"><h2>Рейтинг</h2><select id="rankBy" style="width:auto">'+opts.map(([v,l])=>'<option value="'+v+'" '+(ui.rankBy===v?'selected':'')+'>'+l+'</option>').join('')+'</select></div>'+rank.map((x,i)=>'<div class="leader"><span style="font-size:24px;min-width:34px">'+(['🥇','🥈','🥉'][i]||i+1)+'</span><span class="avatar">'+esc(x.u.avatar)+'</span><div class="grow"><strong>'+esc(x.u.name)+'</strong><small style="display:block">'+level(xp(x.u.id)).name+'</small></div><strong>'+(['to','aks','focus','net'].includes(ui.rankBy)?money(x.v):fmt(x.v)+(ui.rankBy==='plan'?'%':''))+'</strong></div>').join('')+'</div>'}
+function rateLabel(p){return p.type==='none'?'Без комісії':p.type==='fixed'?(p.rate==null?'—':money(p.rate)+'/шт'):p.type==='combined'?(p.rate==null&&p.fixed==null?'—':fmt(p.rate)+'% + '+money(p.fixed)):p.rate==null?'Успадковується':fmt(p.rate)+'%'}
+function catalogList(){return db.products.filter(p=>(ui.admin||!p.archived)&&(!ui.search||[p.name,p.category,p.subcategory,p.brand].join(' ').toLowerCase().includes(ui.search.toLowerCase())))}
+function catalogTable(list){return list.length?table(['Назва','Категорія','Підкатегорія','Бренд','Ціна','Комісія','Статус','Дії'],list.map(p=>'<tr><td><strong>'+esc(p.name)+'</strong>'+(p.focus?' <span class="tag red">Фокус</span>':'')+(p.promo?' <span class="tag gold">Акція</span>':'')+'</td><td>'+esc(p.category)+'</td><td>'+esc(p.subcategory||'—')+'</td><td>'+esc(p.brand||'—')+'</td><td>'+(p.price==null?'Не задано':money(p.price))+'</td><td>'+esc(rateLabel(p))+'</td><td><span class="tag '+(p.archived?'':'green')+'">'+(p.archived?'Архів':'Активний')+'</span></td><td><div class="actions">'+(ui.admin?btn('✎','editProduct','small',dataId(p.id))+btn(p.archived?'Відновити':'Архівувати','archiveProduct','small',dataId(p.id)):btn('Продати','saleFromProduct','small primary',dataId(p.id)))+'</div></td></tr>').join('')):empty('📦','База товарів порожня','Додай товар або запропонуй його адміністратору.')}
+
+/* ─── Довідник товарів та адміністрування ─── */
+function renderCatalog(){return heading('База товарів','Єдиний каталог для всіх профілів.',btn(ui.admin?'+ Додати товар':'+ Запропонувати товар','addProduct','primary')+(ui.admin?btn('↓ CSV','exportProducts','outline')+btn('↑ CSV','importProducts','outline'):''))+'<div class="box stack"><input id="search" class="search" placeholder="Знайти товар..." value="'+esc(ui.search)+'"><div id="journal">'+catalogTable(catalogList())+'</div></div>'+(ui.admin?'':'<div class="box"><h2>Мої заявки</h2><div style="margin-top:12px">'+requestTable(db.requests.filter(r=>r.userId===ui.user),false)+'</div></div>')}
+function renderAdminDashboard(){let s=stat(null);return heading('Статистика магазину','Загальна аналітика всіх користувачів.')+periodBar()+metricGrid(s)+'<div class="grid three">'+metric('₴','Нарахована комісія',money(s.gross))+metric('💰','Чиста комісія',money(s.net))+metric('👥','Користувачів',db.users.filter(u=>!u.archived).length)+'</div><div class="box"><h2>Результати працівників</h2><div style="margin-top:12px">'+(db.users.length?table(['Працівник','ТО','АКС','Фокус','Смартфони','PoP','MNP','Комісія'],db.users.map(u=>{let t=stat(u.id);return '<tr><td>'+esc(u.name)+'</td><td>'+money(t.to)+'</td><td>'+money(t.aks)+'</td><td>'+money(t.focus)+'</td><td>'+fmt(t.smartphone)+'</td><td>'+fmt(t.pop)+'</td><td>'+fmt(t.mnp)+'</td><td>'+money(t.net)+'</td></tr>'}).join('')):empty('👥','Ще немає користувачів','Додай перший профіль.'))+'</div></div><div class="box"><h2>Продажі за брендами</h2><div style="margin-top:12px">'+brandTable(s)+'</div></div><div class="box"><h2>Динаміка товарообігу</h2>'+lineChart(null,range(),'to')+'</div>'}
+function renderAdminUsers(){return heading('Користувачі','Керування профілями працівників.',btn('+ Створити','addUser','primary'))+'<div class="box">'+(db.users.length?table(['Ім’я','XP','Рівень','Статус','Дії'],db.users.map(u=>'<tr><td>'+esc(u.avatar)+' '+esc(u.name)+'</td><td>'+fmt(xp(u.id))+'</td><td>'+level(xp(u.id)).n+'</td><td>'+ (u.archived?'Архівний':'Активний')+'</td><td><div class="actions">'+btn('Відкрити','pickUser','small',dataId(u.id))+btn('✎','editUser','small',dataId(u.id))+btn(u.archived?'Відновити':'Архівувати','archiveUser','small',dataId(u.id))+'</div></td></tr>').join('')):empty('👥','Список порожній','Створи першого користувача.'))+'</div>'}
+const kindLabels={smartphone:'Смартфони',phone:'Кнопкові телефони',accessory:'Аксесуари (АКС)',extra:'Додаткові послуги (Доп)',sp:'Стартові пакети',other:'Інше'};
+function renderCategories(){return heading('Категорії та бренди','Налаштування класифікації товарів.')+'<div class="grid two"><div class="box"><div class="section-title"><h2>Категорії</h2>'+btn('+ Додати','addCategory','primary small')+'</div>'+db.categories.map((c,i)=>'<div class="stat-line"><div><strong>'+esc(c.name)+'</strong><small style="display:block">'+esc(kindLabels[c.kind]||c.kind)+'</small></div><div class="actions">'+btn('✎','editCategory','small',dataId(i))+'</div></div>').join('')+'</div><div class="box"><div class="section-title"><h2>Бренди</h2>'+btn('+ Додати','addBrand','primary small')+'</div>'+db.brands.map((b,i)=>'<div class="stat-line"><strong>'+esc(b)+'</strong>'+btn('×','deleteBrand','small danger',dataId(i))+'</div>').join('')+'<p class="muted" style="margin-top:12px">Підкатегорії формуються із назв у каталозі товарів та доступні в автодоповненні.</p></div></div>'}
+function renderRules(){return heading('Ставки комісій','Ставка товару має пріоритет над підкатегорією, категорією та загальним правилом.',btn('+ Додати правило','addRule','primary'))+'<div class="box">'+(db.rules.length?table(['Рівень','Категорія','Підкатегорія','Комісія','Дії'],db.rules.map(r=>'<tr><td>'+esc(r.scope)+'</td><td>'+esc(r.category||'—')+'</td><td>'+esc(r.subcategory||'—')+'</td><td>'+esc(rateLabel(r))+'</td><td><div class="actions">'+btn('✎','editRule','small',dataId(r.id))+btn('×','deleteRule','danger small',dataId(r.id))+'</div></td></tr>').join('')):empty('%','Немає загальних ставок','Додай правило або встанови комісію для конкретного товару.'))+'</div>'}
+function renderServiceCatalog(){return heading('Довідник обслуговування','Фіксовані ставки, тарифи та додаткові умови.',btn('+ Додати послугу','addServiceDef','primary'))+'<div class="box">'+table(['Послуга','Тариф','Категорія статистики','Базова комісія','Умова','Альтернативна ставка','Дії'],db.services.map(s=>'<tr><td><strong>'+esc(s.name)+'</strong></td><td>'+esc(s.tariff||'—')+'</td><td>'+esc(s.kind)+'</td><td>'+(s.base===null?'Не задано':money(s.base))+'</td><td>'+({none:'—',double:'My Vodafone ×2',tk:'ТК',custom:'Додаткова умова'}[s.option]||'—')+'</td><td>'+(s.option==='double'?'×2':s.alt===null?'—':money(s.alt))+'</td><td><div class="actions">'+btn('✎','editServiceDef','small',dataId(s.id))+btn(s.archived?'Відновити':'Архівувати','archiveServiceDef','small',dataId(s.id))+'</div></td></tr>').join(''))+'</div>'}
+function renderAdminQuests(){const list=db.focusQuests[ui.adminMonth]||[];return heading('Щомісячні фокусні квести','Призначай рівно 4 квести для всіх працівників.')+'<div class="box row between"><input type="month" id="adminMonth" value="'+ui.adminMonth+'" style="width:auto"><strong>'+list.length+' / 4 налаштовано</strong>'+btn('✎ Налаштувати 4 квести','editFocusQuests','primary')+'</div><div class="grid four">'+Array.from({length:4},(_,i)=>{let q=list[i];return '<div class="box stack"><span class="avatar">'+esc(q?.icon||'🎯')+'</span><h3>'+esc(q?.name||'Квест '+(i+1))+'</h3><small>'+ (q?esc(q.field+' = '+q.value+' · '+(q.metric==='sum'?'гривні':'штуки')):'Не призначено')+'</small></div>'}).join('')+'</div>'}
+function requestTable(list,admin){return list.length?table(['Товар/послуга','Автор','Статус','Примітка','Дії'],list.map(r=>'<tr><td><strong>'+esc(r.item.name)+'</strong><small style="display:block">'+esc(r.item.category||r.item.tariff||'Послуга')+'</small></td><td>'+esc(db.users.find(u=>u.id===r.userId)?.name||'—')+'</td><td><span class="tag '+(r.status==='approved'?'green':r.status==='rejected'?'red':'gold')+'">'+({approved:'Погоджено',rejected:'Відхилено',pending:'На погодженні'}[r.status])+'</span></td><td>'+esc(r.reason||'—')+'</td><td>'+(admin&&r.status==='pending'?'<div class="actions">'+btn('Переглянути','approveRequest','success small',dataId(r.id))+btn('Відхилити','rejectRequest','danger small',dataId(r.id))+'</div>':'—')+'</td></tr>').join('')):empty('📥','Немає заявок','Нові пропозиції відображатимуться тут.')}
+function renderRequests(){return heading('Погодження','Перевірка запропонованих товарів і послуг.')+'<div class="box">'+requestTable(db.requests,true)+'</div>'}
+function renderAudit(){return heading('Історія змін','Останні операції у системі.')+'<div class="box">'+(db.audit.length?table(['Дата / час','Автор','Дія','Об’єкт','Деталі'],db.audit.slice(0,200).map(a=>'<tr><td>'+esc(new Date(a.time).toLocaleString('uk-UA'))+'</td><td>'+esc(a.user)+'</td><td>'+esc(a.action)+'</td><td>'+esc(a.object)+'</td><td>'+btn('Переглянути','auditDetails','small',dataId(a.id))+'</td></tr>').join('')):empty('↻','Історія порожня','Зміни будуть записуватися автоматично.'))+'</div>'}
+function renderSettings(){return heading('Налаштування','Керування даними та параметрами застосунку.')+'<div class="grid two"><div class="box stack"><h2>Резервне копіювання</h2><p class="muted">Дані зберігаються в браузері. Експортуй копію перед очищенням його сховища або перенесенням на інший пристрій.</p>'+btn('↓ Експорт JSON','backup','primary')+btn('↑ Імпорт резервної копії','restore','outline')+'<small>Остання копія: '+esc(db.settings.backup||'Не створено')+'</small></div><div class="box stack"><h2>Оформлення</h2>'+btn(db.settings.theme==='dark'?'☀ Світла тема':'☾ Темна тема','theme','outline')+(ui.admin?'<h2>Комісійні налаштування</h2><p>Податок: <strong>'+fmt(db.settings.tax)+'%</strong></p>'+btn('Змінити податок і рейтинг','editTax','outline')+btn('Змінити пароль','changePassword','outline')+btn('Налаштувати XP','editXP','outline'):btn('Редагувати профіль','editUser','outline',dataId(ui.user))+btn('Запропонувати послугу','proposeService','outline'))+'</div></div><div class="notice info">Це локальна версія. Пароль адміністратора захищає інтерфейс від випадкового доступу, але не замінює серверну авторизацію. Не використовуй програму для конфіденційних даних клієнтів.</div>'}
+
+/* ─── Форми, валідація та бізнес-логіка ─── */
+function modal(title,body,handler=null,saveLabel='Зберегти'){const el=$('#modal');el.innerHTML='<div class="modal-head"><h2 id="modalTitle">'+title+'</h2><button type="button" class="close" data-action="close">×</button></div><div class="modal-body">'+(handler?'<form id="modalForm" novalidate>'+body+'<div class="form-error" id="formError" role="alert"></div><div class="modal-actions">'+btn('Скасувати','close','outline')+'<button type="submit" class="btn primary">'+saveLabel+'</button></div></form>':body)+'</div>';if(!el.open)el.showModal();if(handler)$('#modalForm').addEventListener('submit',async e=>{e.preventDefault();const f=e.currentTarget;if(f.dataset.busy)return;try{f.dataset.busy='yes';const result=await handler(new FormData(f),f);if(result!==false&&el.open)el.close()}catch(e){const err=$('#formError');if(err)err.textContent=e.message||'Перевірте дані.';else say(e.message,true)}finally{delete f.dataset.busy}});return $('#modalForm')}
+const req=(v,label)=>{let s=String(v??'').trim();if(!s)throw Error('Заповніть поле «'+label+'».');return s};
+function nonneg(v,label,optional=false){if(String(v??'').trim()===''){if(optional)return null;throw Error('Введіть «'+label+'».')}let n=num(v);if(!Number.isFinite(n)||n<0)throw Error('«'+label+'» має бути невід’ємним числом.');return round(n)}
+function positiveQty(v){let n=num(v);if(!Number.isInteger(n)||n<1)throw Error('Кількість має бути цілим числом від 1.');return n}
+function validDate(d){if(!/^\d{4}-\d{2}-\d{2}$/.test(d||'')||!Number.isFinite(parseDate(d).getTime())||localDate(parseDate(d))!==d)throw Error('Оберіть коректну дату.');return d}
+function ensureMonth(m){if(!/^\d{4}-(0[1-9]|1[0-2])$/.test(m||''))throw Error('Оберіть місяць.');return m}
+function checkRate(r,type){if(r!==null&&['percent','combined'].includes(type)&&r>100)throw Error('Відсоткова ставка має бути від 0 до 100.');return r}
+const rateOptions=[['percent','Відсоткова (%)'],['fixed','Фіксована (грн/шт)'],['combined','Комбінована'],['none','Без комісії']];
+function rateFields(p){return select('Тип комісії','type',rateOptions,p.type||'percent')+field('Ставка (% або грн/шт)','rate',p.rate,'text','inputmode="decimal"')+field('Фіксована частина (для комбінованої)','fixed',p.fixed,'text','inputmode="decimal"')}
+function resolveRate(p){if(p&&p.type==='none')return{type:'none',rate:0,fixed:0};if(p&&(p.rate!==null&&p.rate!==undefined||p.type==='combined'&&p.fixed!=null))return{type:p.type||'percent',rate:p.rate??0,fixed:p.fixed??0};let r=[...db.rules].reverse().find(r=>r.scope==='Підкатегорія'&&r.category===(p?.category||'')&&r.subcategory===(p?.subcategory||''))||[...db.rules].reverse().find(r=>r.scope==='Категорія'&&r.category===(p?.category||''))||[...db.rules].reverse().find(r=>r.scope==='Загальна');return r?{type:r.type,rate:r.rate,fixed:r.fixed}:{type:p?.type||'percent',rate:null,fixed:p?.fixed??null}}
+function calculate(total,qty,type,rate,fixed){if(type==='none')return 0;if(type==='combined'){if(rate==null&&fixed==null)return null;return round(total*(rate||0)/100+qty*(fixed||0))}if(rate==null)return null;return round(type==='fixed'?qty*rate:total*rate/100)}
+function netOf(commission,tax){return commission===null?0:round(commission*(1-tax/100))}
+function readRate(d){let type=d.get('type'),rate=checkRate(nonneg(d.get('rate'),'Ставка',true),type),fixed=nonneg(d.get('fixed'),'Фіксована частина',true);return{type,rate,fixed}}
+function confetti(){const colors=['#ed2537','#e5a11c','#159d75','#5278e7'];for(let i=0;i<30;i++){const el=document.createElement('i');el.className='confetti';el.style.left=Math.random()*100+'vw';el.style.background=colors[i%4];el.style.animationDelay=(Math.random()*.6)+'s';document.body.appendChild(el);setTimeout(()=>el.remove(),2500)}}
+function completeBefore(id,date){const m=monthOf(date);return questList(m).filter(q=>{const z=questResult(id,m,q);return z.plan&&z.fact>=z.plan}).map(q=>q.id)}
+function afterRecord(before,id,date,msg){const after=completeBefore(id,date);commit(msg);if(after.some(x=>!before.includes(x)))confetti()}
+function userForm(id=null){let u=db.users.find(u=>u.id===id)||{};modal(id?'Редагувати профіль':'Новий гравець','<div class="form-grid">'+field('Ім’я та прізвище','name',u.name,'text','maxlength="80" required')+select('Аватар','avatar',['🦊','🐱','🐼','🐯','🦁','🐻','🐸','🦄','👩‍🚀','👨‍💻','🦉','🐲'],u.avatar||'🦊')+field('Колір профілю','color',u.color||'#ed2537','color')+'</div>',d=>{let item={id:u.id||uid(),name:req(d.get('name'),'Ім’я'),avatar:d.get('avatar'),color:d.get('color'),archived:u.archived||false};if(db.users.some(x=>x.id!==item.id&&x.name.toLowerCase()===item.name.toLowerCase()))throw Error('Профіль з таким іменем вже існує.');if(id)db.users[db.users.findIndex(x=>x.id===id)]=item;else db.users.push(item);audit(id?'Редагування':'Створення','Профіль '+item.name,u,item);commit('Профіль збережено')})}
+function productForm(id=null,requestId=null){let request=db.requests.find(r=>r.id===requestId),p=request?.item||db.products.find(x=>x.id===id)||{};let title=request?'Погодження товару':id?'Редагувати товар':ui.admin?'Новий товар':'Запропонувати товар';
+modal(title,'<div class="form-grid">'+field('Назва','name',p.name,'text','required maxlength="120"')+field('Категорія','category',p.category,'text','list="categories" required')+field('Підкатегорія','subcategory',p.subcategory,'text','list="subcategories"')+field('Бренд','brand',p.brand,'text','list="brands"')+field('Ціна за одиницю (необов’язково)','price',p.price,'text','inputmode="decimal"')+rateFields(p)+'<div class="checks full">'+check('Акційний товар','promo',p.promo)+check('Фокусний товар','focus',p.focus)+'</div>'+datalists()+'</div>'+(!ui.admin?'<p class="notice info">Товар стане доступним усім після погодження адміністратором.</p>':''),d=>{let item={id:id||uid(),name:req(d.get('name'),'Назва'),category:req(d.get('category'),'Категорія'),subcategory:String(d.get('subcategory')||'').trim(),brand:String(d.get('brand')||'').trim(),price:nonneg(d.get('price'),'Ціна',true),...readRate(d),promo:d.has('promo'),focus:d.has('focus'),archived:p.archived||false};if(db.products.some(x=>x.id!==id&&!x.archived&&x.name.toLowerCase()===item.name.toLowerCase()&&x.category.toLowerCase()===item.category.toLowerCase()&&x.subcategory.toLowerCase()===item.subcategory.toLowerCase()&&x.brand.toLowerCase()===item.brand.toLowerCase()))throw Error('Схожий товар вже є в каталозі.');if(!ui.admin){db.requests.push({id:uid(),userId:ui.user,item,kind:'product',status:'pending',date:today()});audit('Створення заявки',item.name);commit('Заявку надіслано адміністратору');return}if(!db.categories.some(c=>c.name===item.category))db.categories.push({name:item.category,kind:'other'});if(item.brand&&!db.brands.includes(item.brand))db.brands.push(item.brand);if(id)db.products[db.products.findIndex(x=>x.id===id)]=item;else db.products.push(item);if(request){request.status='approved';request.item=item}audit(request?'Погодження':id?'Редагування':'Створення',item.name,p,item);commit('Товар збережено')},request?'Погодити та додати':'Зберегти')}
+function datalist(id,values){return '<datalist id="'+id+'">'+[...new Set(values.filter(Boolean))].map(v=>'<option value="'+esc(v)+'"></option>').join('')+'</datalist>'}
+function datalists(){return datalist('categories',db.categories.map(x=>x.name))+datalist('subcategories',db.products.map(x=>x.subcategory))+datalist('brands',db.brands.concat(db.products.map(x=>x.brand)))+datalist('productNames',db.products.filter(p=>!p.archived).map(x=>x.name))}
+
+/* ─── Додавання та редагування продажів ─── */
+function saleForm(id=null,productId=null,copy=false,presetDate=null){let old=db.sales.find(x=>x.id===id),p=db.products.find(x=>x.id===productId),base=old||p||{},r=old?{type:old.type,rate:old.rate,fixed:old.fixed}:resolveRate(p),selectedId=old?.productId||p?.id||'',tax=old&&!copy?old.tax:db.settings.tax;
+const form=modal(id&&!copy?'Редагувати продаж':'Додати продаж','<div class="form-grid">'+field('Дата','date',presetDate||(copy?today():old?.date)||(ui.period==='day'?ui.anchor:today()),'date','required')+field('Кількість','qty',old?Math.abs(old.qty):1,'number','min="1" step="1" required')+field('Назва товару','name',base.name,'text','list="productNames" required')+field('Категорія','category',base.category,'text','list="categories" required')+field('Підкатегорія','subcategory',base.subcategory,'text','list="subcategories"')+field('Бренд','brand',base.brand,'text','list="brands"')+'<div class="full"><div class="field-label">Пропозиції з каталогу</div><div id="saleSuggestions" class="suggestions" style="margin-top:6px"></div></div>'+field('Ціна за одиницю, грн','price',old?.price??p?.price,'text','inputmode="decimal" required')+rateFields(r)+'<div class="checks full">'+check('Акційний товар','promo',base.promo)+check('Фокусний товар','focus',base.focus)+'</div>'+field('Комісія вручну (загальна, необов’язково)','manual',old?.manual?old.commission:'','text','inputmode="decimal"')+field('Номер чека (необов’язково)','receipt',old?.receipt||'')+'<div class="full field"><label>Коментар</label><textarea name="comment">'+esc(old?.comment||'')+'</textarea></div><div class="full notice info" id="salePreview"></div><div class="checks full">'+check('Запропонувати новий товар до каталогу','request')+check('Зберегти та додати наступний','again')+'</div>'+datalists()+'</div>',d=>{const date=validDate(d.get('date')),qty=positiveQty(d.get('qty')),price=nonneg(d.get('price'),'Ціна'),name=req(d.get('name'),'Назва'),category=req(d.get('category'),'Категорія'),sub=String(d.get('subcategory')||'').trim(),brandName=String(d.get('brand')||'').trim(),rate=readRate(d),total=round(price*qty),manual=nonneg(d.get('manual'),'Комісія вручну',true),commission=manual!==null?manual:calculate(total,qty,rate.type,rate.rate,rate.fixed),before=completeBefore(ui.user,date);let item={id:old&&!copy?old.id:uid(),userId:ui.user,date,name,category,subcategory:sub,brand:brandName,kind:kindOf(category),productId:selectedId||null,price,qty,total,...rate,manual:manual!==null,commission,tax,net:netOf(commission,tax),promo:d.has('promo'),focus:d.has('focus'),receipt:String(d.get('receipt')||'').trim(),comment:String(d.get('comment')||'').trim()};if(old&&!copy){if(db.sales.some(x=>x.returnOf===old.id))throw Error('Продаж має повернення. Спочатку видаліть повернення.');db.sales[db.sales.findIndex(x=>x.id===old.id)]=item}else db.sales.push(item);if(d.has('request')&&!db.products.some(x=>!x.archived&&x.name.toLowerCase()===name.toLowerCase()&&x.category===category)&&!db.requests.some(x=>x.status==='pending'&&x.item.name.toLowerCase()===name.toLowerCase()&&x.item.category===category)){db.requests.push({id:uid(),userId:ui.user,kind:'product',status:'pending',date,item:{id:uid(),name,category,subcategory:sub,brand:brandName,price,...rate,promo:item.promo,focus:item.focus}})}audit(old&&!copy?'Редагування':'Додавання','Продаж: '+name,old&&!copy?old:null,item);afterRecord(before,ui.user,date,'Продаж збережено');if(d.has('again')){setTimeout(()=>saleForm(null,null,false,date),0)}},'Зберегти продаж');
+const f=form.elements;
+function fill(prod){selectedId=prod.id;f.name.value=prod.name;f.category.value=prod.category;f.subcategory.value=prod.subcategory||'';f.brand.value=prod.brand||'';f.price.value=prod.price??'';const a=resolveRate(prod);f.type.value=a.type;f.rate.value=a.rate??'';f.fixed.value=a.fixed??'';f.promo.checked=!!prod.promo;f.focus.checked=!!prod.focus;f.manual.value='';suggest();preview()}
+function suggest(){let filters=['name','category','subcategory','brand'].map(k=>[k,f[k].value.trim().toLowerCase()]).filter(x=>x[1]);let list=db.products.filter(p=>!p.archived&&filters.every(([k,v])=>String(p[k]||'').toLowerCase().includes(v)));$('#saleSuggestions').innerHTML=list.length?list.slice(0,12).map(p=>'<button type="button" class="suggestion" data-pick="'+esc(p.id)+'"><strong>'+esc(p.name)+'</strong><small>'+esc(p.category)+' / '+esc(p.subcategory||'—')+' · '+(p.price==null?'Ціна не задана':money(p.price))+' · '+esc(rateLabel(p))+'</small></button>').join(''):'<small class="muted">Немає відповідних товарів. Можна ввести дані вручну.</small>';$$('[data-pick]',form).forEach(b=>b.onclick=()=>{let p=db.products.find(x=>x.id===b.dataset.pick);if(p)fill(p)})}
+function preview(){let q=num(f.qty.value),price=num(f.price.value),rate=f.rate.value.trim()===''?null:num(f.rate.value),fixed=f.fixed.value.trim()===''?null:num(f.fixed.value);if(q<1||!Number.isFinite(q)||!Number.isFinite(price)){$('#salePreview').textContent='Введіть коректну ціну та кількість.';return}let total=round(q*price),c=f.manual.value.trim()!==''?num(f.manual.value):calculate(total,q,f.type.value,rate,fixed);$('#salePreview').innerHTML='<strong>Сума: '+money(total)+'</strong> · Комісія: '+(c===null||!Number.isFinite(c)?'Не налаштовано':money(c))+' · Після утримання '+fmt(tax)+'%: '+(c===null?'—':money(netOf(c,tax)))}
+form.addEventListener('input',e=>{const k=e.target.name;if(['name','category','subcategory','brand'].includes(k)){if(selectedId){let p=db.products.find(x=>x.id===selectedId);if(p&&String(p[k]||'')!==f[k].value)selectedId=''}suggest()}preview()});form.addEventListener('change',e=>{if(e.target.name==='name'){let list=db.products.filter(p=>!p.archived&&p.name.toLowerCase()===f.name.value.trim().toLowerCase());if(list.length===1&&!selectedId)fill(list[0])}if(['category','subcategory'].includes(e.target.name)&&!selectedId){let a=resolveRate({category:f.category.value,subcategory:f.subcategory.value,type:'percent',rate:null});f.type.value=a.type;f.rate.value=a.rate??'';f.fixed.value=a.fixed??''}preview()});suggest();preview()}
+
+/* ─── Додавання та редагування послуг ─── */
+function serviceForm(id=null,copy=false,presetDate=null){const old=db.serviceRecords.find(x=>x.id===id),defs=db.services.filter(x=>!x.archived||x.id===old?.serviceId),tax=old&&!copy?old.tax:db.settings.tax;let selected=defs.find(x=>x.id===old?.serviceId)||defs[0];if(!selected){say('Адміністратор має додати послугу.',true);return}let historical=!!old&&!copy;
+const form=modal(id&&!copy?'Редагувати обслуговування':'Додати обслуговування','<div class="form-grid">'+field('Дата','date',presetDate||(copy?today():old?.date)||(ui.period==='day'?ui.anchor:today()),'date','required')+field('Кількість','qty',old?.qty||1,'number','min="1" step="1"')+ '<div class="full">'+select('Послуга та тариф','service',defs.map(x=>[x.id,x.name+(x.tariff?' · '+x.tariff:'')]),selected.id)+'</div>'+field('Базова комісія за одну послугу','base',old?old.base:selected.base,'text','inputmode="decimal"')+'<div id="serviceOption" class="field"></div>'+field('Оплата клієнтом за одиницю (необов’язково)','price',old?.price??'','text','inputmode="decimal"')+field('Комісія за одиницю вручну (необов’язково)','manual',old?.manual?old.unitCommission:'','text','inputmode="decimal"')+'<div class="full field"><label>Коментар</label><textarea name="comment">'+esc(old?.comment||'')+'</textarea></div><div class="full notice info" id="servicePreview"></div><div class="checks full">'+check('Зберегти та додати наступний','again')+'</div></div>',d=>{let date=validDate(d.get('date')),qty=positiveQty(d.get('qty')),base=nonneg(d.get('base'),'Базова комісія',true),price=nonneg(d.get('price'),'Оплата',true),manual=nonneg(d.get('manual'),'Комісія вручну',true),optionActive=d.has('optionActive'),opt=historical?old.optionType:selected.option,alt=historical?old.alt:selected.alt,unit=manual!==null?manual:optionActive?(opt==='double'?(base===null?null:round(base*2)):alt):base,commission=unit===null?null:round(unit*qty),item={id:old&&!copy?old.id:uid(),userId:ui.user,date,serviceId:selected.id,name:historical?old.name:selected.name,kind:historical?old.kind:selected.kind,tariff:historical?old.tariff:selected.tariff,optionType:opt,optionActive,optionLabel:optionActive?(opt==='double'?'З My Vodafone':opt==='tk'?'ТК':'Додаткова умова'):'',base,alt,unitCommission:unit,manual:manual!==null,qty,price,total:price===null?0:round(price*qty),commission,tax,net:netOf(commission,tax),comment:String(d.get('comment')||'')};const before=completeBefore(ui.user,date);if(old&&!copy)db.serviceRecords[db.serviceRecords.findIndex(x=>x.id===old.id)]=item;else db.serviceRecords.push(item);audit(old&&!copy?'Редагування':'Додавання','Послуга: '+item.name,old&&!copy?old:null,item);afterRecord(before,ui.user,date,'Обслуговування збережено');if(d.has('again'))setTimeout(()=>serviceForm(null,false,date),0)},'Зберегти обслуговування');
+const f=form.elements;function option(active){let o=historical?old.optionType:selected.option;$('#serviceOption').innerHTML=o&&o!=='none'?'<span class="field-label">Додаткова умова</span>'+check(o==='double'?'З My Vodafone (×2)':o==='tk'?'ТК':'Додаткова умова','optionActive',active):'<span class="muted">Без додаткових умов</span>'}
+function preview(){let q=num(f.qty.value),base=f.base.value.trim()===''?null:num(f.base.value),active=f.optionActive?.checked,opt=historical?old.optionType:selected.option,alt=historical?old.alt:selected.alt,unit=f.manual.value.trim()!==''?num(f.manual.value):active?(opt==='double'?(base===null?null:base*2):alt):base,c=unit===null?null:round(q*unit);$('#servicePreview').innerHTML='Комісія за одиницю: <strong>'+(unit===null||!Number.isFinite(unit)?'Не налаштовано':money(unit))+'</strong> · Нараховано: '+(c===null?'—':money(c))+' · Після утримання '+fmt(tax)+'%: '+(c===null?'—':money(netOf(c,tax)))}
+form.addEventListener('change',e=>{if(e.target.name==='service'){selected=defs.find(s=>s.id===f.service.value);historical=false;f.base.value=selected.base??'';f.manual.value='';option(false)}preview()});form.addEventListener('input',preview);option(!!old?.optionActive);preview()}
+function serviceDefForm(id=null,requestId=null){const r=db.requests.find(x=>x.id===requestId),p=r?.item||db.services.find(x=>x.id===id)||{};modal(r?'Погодження послуги':id?'Редагувати послугу':ui.admin?'Нова послуга':'Запропонувати послугу','<div class="form-grid">'+field('Назва','name',p.name)+field('Тариф (необов’язково)','tariff',p.tariff)+select('Тип для статистики','kind',['Інше','СП','PoP','MNP','extra'],p.kind||'Інше')+field('Базова комісія, грн','base',p.base,'text','inputmode="decimal"')+select('Додаткова умова','option',[['none','Немає'],['double','My Vodafone: ×2'],['tk','ТК: альтернативна ставка'],['custom','Інша альтернативна ставка']],p.option||'none')+field('Альтернативна ставка, грн','alt',p.alt,'text','inputmode="decimal"')+'</div>',d=>{let item={id:id||uid(),name:req(d.get('name'),'Назва'),tariff:String(d.get('tariff')||'').trim(),kind:d.get('kind'),base:nonneg(d.get('base'),'Базова комісія',true),option:d.get('option'),alt:nonneg(d.get('alt'),'Альтернативна ставка',true),archived:p.archived||false};if(db.services.some(x=>x.id!==id&&!x.archived&&x.name.toLowerCase()===item.name.toLowerCase()&&x.tariff.toLowerCase()===item.tariff.toLowerCase()))throw Error('Така послуга та тариф вже існують.');if(!ui.admin){db.requests.push({id:uid(),userId:ui.user,kind:'service',status:'pending',date:today(),item});audit('Заявка на послугу',item.name);commit('Заявка надіслана');return}if(id)db.services[db.services.findIndex(x=>x.id===id)]=item;else db.services.push(item);if(r){r.status='approved';r.item=item}audit(r?'Погодження':id?'Редагування':'Додавання','Послуга '+item.name,p,item);commit('Послугу збережено')})}
+function categoryForm(i=null){let c=i!==null?db.categories[i]:{};modal('Категорія','<div class="form-grid">'+field('Назва','name',c.name)+select('Тип статистики','kind',Object.entries(kindLabels),c.kind||'other')+'</div>',d=>{let item={name:req(d.get('name'),'Назва'),kind:d.get('kind')};if(db.categories.some((x,j)=>j!==i&&x.name.toLowerCase()===item.name.toLowerCase()))throw Error('Категорія вже існує.');if(i!==null){db.categories[i]=item;db.products.forEach(p=>{if(p.category===c.name)p.category=item.name});db.rules.forEach(p=>{if(p.category===c.name)p.category=item.name})}else db.categories.push(item);audit('Налаштування','Категорія',c,item);commit('Категорію збережено')})}
+function ruleForm(id=null){let r=db.rules.find(x=>x.id===id)||{};modal('Правило комісії','<div class="form-grid">'+select('Рівень','scope',['Загальна','Категорія','Підкатегорія'],r.scope||'Загальна')+field('Категорія','category',r.category,'text','list="categories"')+field('Підкатегорія','subcategory',r.subcategory,'text','list="subcategories"')+rateFields(r)+datalists()+'</div>',d=>{let scope=d.get('scope'),category=scope==='Загальна'?'':req(d.get('category'),'Категорія'),subcategory=scope==='Підкатегорія'?req(d.get('subcategory'),'Підкатегорія'):'',item={id:id||uid(),scope,category,subcategory,...readRate(d)};if(db.rules.some(x=>x.id!==id&&x.scope===scope&&x.category===category&&x.subcategory===subcategory))throw Error('Правило вже існує.');if(id)db.rules[db.rules.findIndex(x=>x.id===id)]=item;else db.rules.push(item);audit('Налаштування','Ставка комісії',r,item);commit('Правило збережено')})}
+function focusQuestForm(){const m=ui.adminMonth,old=db.focusQuests[m]||[],fields=[['category','Категорія'],['subcategory','Підкатегорія'],['brand','Бренд'],['name','Назва товару/послуги'],['kind','Тип статистики'],['focus','Фокусний товар'],['promo','Акційний товар'],['source','Джерело (sale/service)'],['product','ID товару'],['service','ID послуги']];const f=modal('Чотири фокусні квести · '+esc(monthLabel(m)),Array.from({length:4},(_,i)=>{let q=old[i]||{};return '<div class="box stack" style="margin-bottom:12px"><strong>Квест '+(i+1)+'</strong><div class="form-grid">'+field('Назва','name'+i,q.name)+select('Іконка','icon'+i,['🎯','⭐','📱','🎧','🏆','🔥','💎','⚡'],q.icon||'🎯')+select('Критерій','field'+i,fields,q.field||'category')+field('Значення критерію','value'+i,q.value,'text','list="questValues"')+select('Одиниця вимірювання','metric'+i,[['qty','Штуки'],['sum','Гривні']],q.metric||'qty')+select('Друга умова (необов’язково)','field2'+i,[['','Без додаткової умови'],...fields],q.field2||'')+field('Значення другої умови','value2'+i,q.value2,'text','list="questValues"')+'</div></div>'}).join('')+datalist('questValues',[...db.categories.map(c=>c.name),...db.products.flatMap(p=>[p.name,p.subcategory,p.id]),...db.brands,...db.services.flatMap(s=>[s.name,s.id]),...Object.keys(kindLabels),'PoP','MNP','СП','Інше','true','false','sale','service'])+'<p class="notice info">Для позначки акція або фокус введи true. Для типу статистики смартфонів — smartphone, аксесуарів — accessory. Для бренду або категорії — назву з каталогу.</p>',d=>{let list=[];for(let i=0;i<4;i++){let q={id:old[i]?.id||uid(),name:req(d.get('name'+i),'Назва квесту '+(i+1)),icon:d.get('icon'+i),field:d.get('field'+i),value:req(d.get('value'+i),'Критерій '+(i+1)),metric:d.get('metric'+i),field2:d.get('field2'+i)||'',value2:d.get('field2'+i)?req(d.get('value2'+i),'Друга умова '+(i+1)):''};if(['promo','focus'].includes(q.field2)&&!['true','false'].includes(q.value2))throw Error('Для позначок введіть true або false.');if(['promo','focus'].includes(q.field)&&!['true','false'].includes(q.value))throw Error('Для позначок введіть true або false.');list.push(q)}if(new Set(list.map(q=>q.name.toLowerCase())).size!==4)throw Error('Назви чотирьох квестів повинні відрізнятися.');db.focusQuests[m]=list;audit('Зміна','Фокусні квести '+m,old,list);commit('4 квести збережено')});}
+
+/* ─── Локальна адміністративна авторизація ─── */
+async function hashPassword(s,forceLocal=false){if(!forceLocal&&globalThis.crypto?.subtle){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return 'sha256:'+Array.from(new Uint8Array(b),x=>x.toString(16).padStart(2,'0')).join('')}let a=2166136261;for(let x of s)a=Math.imul(a^x.charCodeAt(0),16777619);return 'local:'+String(a>>>0)}
+async function passwordMatches(p){return db.settings.password?await hashPassword(p,db.settings.password.startsWith('local:'))===db.settings.password:p==='12345'}
+function adminLogin(){modal('Вхід адміністратора',field('Пароль','password','','password','autocomplete="current-password"')+(db.settings.password?'':'<p class="muted" style="margin-top:10px">Початковий пароль: 12345. Після входу його можна змінити.</p>'),async d=>{if(!await passwordMatches(String(d.get('password'))))throw Error('Неправильний пароль.');ui.admin=true;ui.user=null;ui.page='adminDashboard';ui.period='month';ui.anchor=today();render();say('Ви увійшли як адміністратор')},'Увійти')}
+function passwordForm(){modal('Зміна пароля', '<div class="stack">'+field('Старий пароль','old','','password')+field('Новий пароль','new','','password')+field('Підтвердити новий пароль','confirm','','password')+'</div>',async d=>{if(!await passwordMatches(String(d.get('old'))))throw Error('Старий пароль неправильний.');let p=req(d.get('new'),'Новий пароль');if(p.length<5)throw Error('Пароль має містити щонайменше 5 символів.');if(p!==d.get('confirm'))throw Error('Паролі не збігаються.');db.settings.password=await hashPassword(p);audit('Зміна','Пароль адміністратора');commit('Пароль змінено')})}
+function planForm(id,m){let q=questList(m).find(x=>x.id===id);if(!q)return;modal('План: '+esc(q.name),field(q.metric==='sum'?'План, грн':'План, шт.','plan',db.plans[userKey(ui.user,m)]?.[id]||'','text','inputmode="decimal"')+'<p class="muted" style="margin-top:8px">'+esc(monthLabel(m))+' · 0 означає, що план не встановлено.</p>',d=>{let p=nonneg(d.get('plan'),'План');if(q.metric==='qty'&&!Number.isInteger(p))throw Error('План у штуках має бути цілим числом.');let before=completeBefore(ui.user,monthStart(m));let k=userKey(ui.user,m);db.plans[k]??={};db.plans[k][id]=p;audit('Зміна плану',q.name,null,p);afterRecord(before,ui.user,monthStart(m),'План збережено')})}
+function goalForm(m){modal('Фінансова ціль',field('Бажана чиста комісія, грн','goal',db.goals[userKey(ui.user,m)]||'','text','inputmode="decimal"'),d=>{db.goals[userKey(ui.user,m)]=nonneg(d.get('goal'),'Ціль');commit('Фінансову ціль збережено')})}
+
+/* ─── Експорт, резервне копіювання та імпорт ─── */
+function download(name,data,mime){const blob=new Blob([data],{type:mime}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000)}
+function csvCell(v){let s=String(v??'');if(/^[=+@-]/.test(s)&&typeof v!=='number')s="'"+s;return '"'+s.replace(/"/g,'""')+'"'}
+function csv(name,headers,items){download(name,'\uFEFF'+[headers,...items].map(r=>r.map(csvCell).join(';')).join('\r\n'),'text/csv;charset=utf-8')}
+function exportJournal(sale){let list=journalFilter(sale?rows().sales:rows().services);csv(sale?'sales.csv':'services.csv',['Дата','Назва','Категорія / тариф','Підкатегорія / умова','Бренд','Ціна','Кількість','Сума','Комісія','Після податку'],list.map(x=>[x.date,x.name,sale?x.category:x.tariff,sale?x.subcategory:x.optionLabel,x.brand,x.price,x.qty,x.total,x.commission,x.net]))}
+function backup(){db.settings.backup=new Date().toLocaleString('uk-UA');persist();download('Vodafone_Quest_backup_'+today()+'.json',JSON.stringify(db,null,2),'application/json');render();say('Резервну копію створено')}
+function csvParse(text){let rows=[],row=[],str='',quoted=false;for(let i=0;i<text.length;i++){let c=text[i];if(c==='"'){if(quoted&&text[i+1]==='"'){str+='"';i++}else quoted=!quoted}else if(!quoted&&(c===';'||c==='\n'||c==='\r')){row.push(str);str='';if(c==='\n'||c==='\r'){if(c==='\r'&&text[i+1]==='\n')i++;if(row.some(Boolean))rows.push(row);row=[]}}else str+=c}row.push(str);if(row.some(Boolean))rows.push(row);return rows}
+function importProducts(){let fi=document.createElement('input');fi.type='file';fi.accept='.csv,text/csv';fi.onchange=async()=>{try{let rows=csvParse((await fi.files[0].text()).replace(/^\uFEFF/,'')),added=0,skipped=0,items=[];if(rows[0]?.[0]!=='Назва')throw Error('Використайте CSV, експортований з каталогу.');for(const r of rows.slice(1)){let [name,category,subcategory,brand,price,type,rate,fixed,promo,focus]=r,item={id:uid(),name:req(name,'Назва'),category:req(category,'Категорія'),subcategory:subcategory||'',brand:brand||'',price:nonneg(price,'Ціна',true),type:rateOptions.some(x=>x[0]===type)?type:'percent',rate:nonneg(rate,'Ставка',true),fixed:nonneg(fixed,'Фіксована частина',true),promo:promo==='true',focus:focus==='true',archived:false};checkRate(item.rate,item.type);if([...db.products,...items].some(x=>x.name.toLowerCase()===item.name.toLowerCase()&&x.category===item.category&&x.subcategory===item.subcategory&&x.brand===item.brand)){skipped++;continue}items.push(item);added++}if(!confirm('Імпортувати '+added+' товарів? Дублікатів пропущено: '+skipped))return;for(const item of items){db.products.push(item);if(!db.categories.some(c=>c.name===item.category))db.categories.push({name:item.category,kind:'other'});if(item.brand&&!db.brands.includes(item.brand))db.brands.push(item.brand)}audit('Імпорт','Товари',null,added);commit('Імпортовано '+added+' товарів')}catch(e){say(e.message,true)}};fi.click()}
+function removeRecord(id,isSale){let list=isSale?db.sales:db.serviceRecords,x=list.find(x=>x.id===id);if(!x||x.userId!==ui.user)return;if(isSale&&!x.returnOf&&db.sales.some(s=>s.returnOf===id)){say('Спочатку видаліть пов’язане повернення.',true);return}if(!confirm('Видалити запис «'+x.name+'»?'))return;list.splice(list.indexOf(x),1);audit('Видалення',x.name,x,null);commit('Запис видалено')}
+function returnSale(id){let x=db.sales.find(s=>s.id===id&&s.userId===ui.user&&!s.returnOf);if(!x)return;let returned=-sum(db.sales.filter(s=>s.returnOf===id),s=>s.qty),remaining=x.qty-returned;if(remaining<=0){say('Увесь товар уже повернено.',true);return}modal('Повернення товару','<div class="form-grid">'+field('Дата повернення','date',today(),'date')+field('Кількість повернення','qty',remaining,'number','min="1" max="'+remaining+'"')+'</div><p class="notice info">Повернення зменшить товарообіг, комісію, XP та фактичні результати.</p>',d=>{let date=validDate(d.get('date')),qty=positiveQty(d.get('qty'));if(date<x.date)throw Error('Дата повернення не може бути раніше продажу.');if(qty>remaining)throw Error('Доступно до повернення: '+remaining);let previous=db.sales.filter(s=>s.returnOf===id),final=qty===remaining,c=x.commission===null?null:final?-round(x.commission+sum(previous,s=>s.commission)):-round(x.commission*qty/x.qty),total=-round(x.price*qty),net=c===null?0:final?-round(x.net+sum(previous,s=>s.net)):netOf(c,x.tax),item={...x,id:uid(),returnOf:id,date,qty:-qty,total,commission:c,net};db.sales.push(item);audit('Повернення',x.name,null,item);commit('Повернення зареєстровано')})}
+function calculator(){let f=modal('Калькулятор комісії','<div class="form-grid">'+field('Ціна','price',15000,'text')+field('Кількість','qty',1,'number')+rateFields({type:'percent',rate:5})+'<div class="full notice info" id="calcResult"></div></div>',null);const update=()=>{let p=num($('#f-price').value),q=num($('#f-qty').value),r=num($('#f-rate').value),fixed=num($('#f-fixed').value),c=calculate(p*q,q,$('#f-type').value,r,fixed);$('#calcResult').innerHTML='Нараховано: <strong>'+money(c)+'</strong><br>Після утримання '+db.settings.tax+'%: <strong>'+money(netOf(c,db.settings.tax))+'</strong>'};$('#modal .modal-body').addEventListener('input',update);update()}
+function dayDetails(date){const s=stat(ui.user,[date,date]);modal('Деталі дня · '+dateLabel(date),'<div class="grid two">'+metric('🛍','ТО',money(s.to))+metric('₴','Чиста комісія',money(s.net))+'</div><h3 style="margin:18px 0 8px">Продажі</h3>'+journalTable(s.sales,true)+'<h3 style="margin:18px 0 8px">Обслуговування</h3>'+journalTable(s.services,false)+'<div class="modal-actions">'+btn('+ Продаж','addSale','primary','data-date="'+date+'"')+btn('+ Послуга','addService','outline','data-date="'+date+'"')+'</div>')}
+function choosePage(page){ui.page=page;ui.search='';ui.category='';ui.saleTag='';ui.sort='date';render();window.scrollTo({top:0,behavior:'instant'})}
+
+/* ─── Обробка дій та запуск застосунку ─── */
+function action(e){let b=e.target.closest('[data-action]');if(!b)return;let a=b.dataset.action,id=b.dataset.id,m=b.dataset.month||ui.questMonth,date=b.dataset.date;
+switch(a){
+case'close':$('#modal').close();break;
+case'theme':db.settings.theme=db.settings.theme==='dark'?'light':'dark';persist();render();break;
+case'home':ui.admin=false;ui.user=null;ui.page='dashboard';render();break;
+case'nav':if($('#modal').open)$('#modal').close();choosePage(b.dataset.page);break;
+case'pickUser':if(!db.users.some(x=>x.id===id))break;ui.admin=false;ui.user=id;ui.period='month';ui.anchor=today();ui.questMonth=monthOf(today());ui.calendarMonth=monthOf(today());choosePage('dashboard');break;
+case'addUser':userForm();break;case'editUser':if(ui.admin||id===ui.user)userForm(id);break;
+case'adminLogin':adminLogin();break;
+case'addSale':if(currentUser())saleForm(null,null,false,date);break;
+case'editSale':if(db.sales.some(x=>x.id===id&&x.userId===ui.user))saleForm(id);break;
+case'copySale':if(db.sales.some(x=>x.id===id&&x.userId===ui.user))saleForm(id,null,true);break;
+case'deleteSale':removeRecord(id,true);if($('#modal').open)$('#modal').close();break;
+case'returnSale':returnSale(id);break;
+case'saleFromProduct':saleForm(null,id);break;
+case'addService':if(currentUser())serviceForm(null,false,date);break;
+case'editService':if(db.serviceRecords.some(x=>x.id===id&&x.userId===ui.user))serviceForm(id);break;
+case'copyService':if(db.serviceRecords.some(x=>x.id===id&&x.userId===ui.user))serviceForm(id,true);break;
+case'deleteService':removeRecord(id,false);if($('#modal').open)$('#modal').close();break;
+case'editPlan':planForm(id,m);break;case'editGoal':goalForm(m);break;
+case'toggleWork':{let k=userKey(ui.user,monthOf(date));db.schedule[k]??={};db.schedule[k][date]=db.schedule[k][date]===false;commit();break}
+case'dayDetail':dayDetails(date);break;
+case'addProduct':productForm();break;case'editProduct':if(ui.admin)productForm(id);break;
+case'archiveProduct':if(ui.admin){let p=db.products.find(x=>x.id===id);if(p){p.archived=!p.archived;audit('Зміна статусу',p.name);commit('Статус оновлено')}}break;
+case'archiveUser':if(ui.admin){let u=db.users.find(x=>x.id===id);if(u){u.archived=!u.archived;audit('Зміна статусу',u.name);commit('Статус оновлено')}}break;
+case'addCategory':if(ui.admin)categoryForm();break;case'editCategory':if(ui.admin)categoryForm(Number(id));break;
+case'addBrand':if(ui.admin)modal('Новий бренд',field('Назва','name'),d=>{let name=req(d.get('name'),'Назва');if(db.brands.some(b=>b.toLowerCase()===name.toLowerCase()))throw Error('Бренд уже існує.');db.brands.push(name);commit('Бренд додано')});break;
+case'deleteBrand':if(ui.admin&&confirm('Прибрати бренд із довідника? Історичні продажі залишаться.')){db.brands.splice(Number(id),1);commit('Бренд видалено')}break;
+case'addRule':if(ui.admin)ruleForm();break;case'editRule':if(ui.admin)ruleForm(id);break;case'deleteRule':if(ui.admin&&confirm('Видалити правило?')){db.rules=db.rules.filter(x=>x.id!==id);commit('Правило видалено')}break;
+case'addServiceDef':if(ui.admin)serviceDefForm();break;case'editServiceDef':if(ui.admin)serviceDefForm(id);break;
+case'proposeService':serviceDefForm();break;
+case'archiveServiceDef':if(ui.admin){let s=db.services.find(x=>x.id===id);if(s){s.archived=!s.archived;commit('Статус послуги змінено')}}break;
+case'editFocusQuests':if(ui.admin)focusQuestForm();break;
+case'approveRequest':if(ui.admin){let r=db.requests.find(x=>x.id===id&&x.status==='pending');if(r)r.kind==='service'?serviceDefForm(null,id):productForm(null,id)}break;
+case'rejectRequest':if(ui.admin){let r=db.requests.find(x=>x.id===id&&x.status==='pending');if(r)modal('Відхилення заявки',field('Причина відхилення','reason'),d=>{r.reason=req(d.get('reason'),'Причина');r.status='rejected';audit('Відхилення',r.item.name);commit('Заявку відхилено')})}break;
+case'changePassword':if(ui.admin)passwordForm();break;
+case'editTax':if(ui.admin)modal('Податок та рейтинг',field('Утримання, %','tax',db.settings.tax,'text')+'<div style="margin-top:10px">'+check('Показувати чисту комісію в рейтингу','rank',db.settings.allowCommissionRanking)+'</div>',d=>{let t=nonneg(d.get('tax'),'Податок');if(t>100)throw Error('Відсоток не може перевищувати 100.');db.settings.tax=t;db.settings.allowCommissionRanking=d.has('rank');audit('Налаштування','Податок і рейтинг');commit('Налаштування збережено')});break;
+case'editXP':if(ui.admin)modal('Нарахування XP','<div class="form-grid">'+Object.entries(db.settings.xp).map(([k,v])=>field(kindLabels[k]||({focus:'Фокус',quest:'Основний квест',focusQuest:'Фокусний квест'}[k]||k),k,v,'number','min="0"')).join('')+'</div>',d=>{let o={};for(let k of Object.keys(db.settings.xp))o[k]=nonneg(d.get(k),k);db.settings.xp=o;commit('Правила XP збережено')});break;
+case'auditDetails':if(ui.admin){let a=db.audit.find(x=>x.id===id);if(a)modal('Деталі змін','<p><strong>До:</strong></p><pre style="overflow:auto;white-space:pre-wrap">'+esc(JSON.stringify(a.old,null,2))+'</pre><p><strong>Після:</strong></p><pre style="overflow:auto;white-space:pre-wrap">'+esc(JSON.stringify(a.new,null,2))+'</pre>')}break;
+case'backup':backup();break;case'restore':$('#importFile').click();break;
+case'exportSales':exportJournal(true);break;case'exportServices':exportJournal(false);break;
+case'exportStats':{let s=stat();csv('statistics.csv',['Показник','Значення'],Object.entries(s).filter(([k,v])=>typeof v==='number'));break}
+case'exportProducts':if(ui.admin)csv('products.csv',['Назва','Категорія','Підкатегорія','Бренд','Ціна','Тип','Ставка','Фіксована частина','Акційний','Фокус'],db.products.map(p=>[p.name,p.category,p.subcategory,p.brand,p.price,p.type,p.rate,p.fixed,p.promo,p.focus]));break;
+case'importProducts':if(ui.admin)importProducts();break;
+case'calculator':calculator();break;case'print':window.print();break;
+}}
+document.addEventListener('click',action);
+document.addEventListener('change',e=>{const x=e.target,v=x.value;if(x.id==='period'){ui.period=v;render()}else if(x.id==='anchor'){let a=ui.period==='month'?v+'-01':ui.period==='year'?v+'-01-01':v;try{ui.anchor=validDate(a);render()}catch(e){say(e.message,true)}}else if(x.id==='customStart'||x.id==='customEnd'){if(!v)return;ui[x.id]=v;if(ui.customStart>ui.customEnd){if(x.id==='customStart')ui.customEnd=v;else ui.customStart=v}render()}else if(['questMonth','adminMonth','calendarMonth','calMetric','trendMode','rankBy'].includes(x.id)){ui[x.id]=v;render()}else if(x.id==='categoryFilter'||x.id==='sort'||x.id==='saleTag'){ui[x.id==='categoryFilter'?'category':'sort']=v;render()}});
+document.addEventListener('input',e=>{if(e.target.id==='search'){ui.search=e.target.value;let el=$('#journal');if(!el)return;if(ui.page==='sales'||ui.page==='services')el.innerHTML=journalTable(journalFilter(ui.page==='sales'?rows().sales:rows().services),ui.page==='sales');else el.innerHTML=catalogTable(catalogList())}});
+$('#importFile').addEventListener('change',async e=>{let f=e.target.files[0];if(!f)return;try{let o=JSON.parse(await f.text());if(!validBackup(o))throw Error('Некоректна структура резервної копії.');if(!confirm('Замінити всі локальні дані резервною копією?'))return;db=o;ui.user=null;ui.admin=false;ui.page='dashboard';commit('Дані відновлено')}catch(e){say(e.message,true)}finally{e.target.value=''}});
+let resizeTimer;window.addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(drawCharts,100)});
+render();
+if(storageError)say('Не вдалося прочитати локальні дані. Відновіть резервну копію, перш ніж додавати записи.',true);
+
+</script>
+</body>
+</html>
